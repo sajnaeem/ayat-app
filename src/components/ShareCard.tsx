@@ -230,7 +230,36 @@ export function ShareSheet({
   };
 
   return (
-    <Sheet visible={!!v} onClose={onClose} title="Share this ayah" pal={pal}>
+    <Sheet
+      visible={!!v}
+      onClose={onClose}
+      title="Share this ayah"
+      pal={pal}
+      footer={
+        v ? (
+          <>
+          <Pressable
+            onPress={asImage}
+            disabled={busy}
+            style={[
+              styles.primary,
+              { backgroundColor: pal.text, opacity: busy ? 0.5 : 1 },
+            ]}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.primaryText, { color: pal.bg }]}>
+              {busy ? "Preparing…" : "Share image"}
+            </Text>
+          </Pressable>
+          <Pressable onPress={asText} hitSlop={8} accessibilityRole="button">
+            <Text style={[styles.link, { color: pal.muted }]}>
+              Share as text instead
+            </Text>
+          </Pressable>
+          </>
+        ) : undefined
+      }
+    >
       {v && (
         <View style={{ alignItems: "center", gap: 14 }}>
           <View ref={shot} collapsable={false} style={styles.shadow}>
@@ -283,24 +312,6 @@ export function ShareSheet({
               </Pressable>
             ))}
           </View>
-          <Pressable
-            onPress={asImage}
-            disabled={busy}
-            style={[
-              styles.primary,
-              { backgroundColor: pal.text, opacity: busy ? 0.5 : 1 },
-            ]}
-            accessibilityRole="button"
-          >
-            <Text style={[styles.primaryText, { color: pal.bg }]}>
-              {busy ? "Preparing…" : "Share image"}
-            </Text>
-          </Pressable>
-          <Pressable onPress={asText} hitSlop={8} accessibilityRole="button">
-            <Text style={[styles.link, { color: pal.muted }]}>
-              Share as text instead
-            </Text>
-          </Pressable>
         </View>
       )}
     </Sheet>

@@ -5,7 +5,8 @@ import { fonts, Palette } from '@/lib/theme';
 import { Icon } from './Icon';
 
 /** A bottom sheet: slides up over a dimmed backdrop, tap outside or ✕ to close. */
-export function Sheet({ visible, onClose, title, pal, children }: { visible: boolean; onClose: () => void; title: string; pal: Palette; children: ReactNode }) {
+/** `footer` stays in view under the scrolling part (for the sheet's main button). */
+export function Sheet({ visible, onClose, title, pal, children, footer }: { visible: boolean; onClose: () => void; title: string; pal: Palette; children: ReactNode; footer?: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
@@ -19,6 +20,7 @@ export function Sheet({ visible, onClose, title, pal, children }: { visible: boo
             </Pressable>
           </View>
           <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+          {!!footer && <View style={[styles.foot, { borderTopColor: pal.line }]}>{footer}</View>}
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -32,4 +34,5 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.uiBold, fontSize: 20, letterSpacing: -0.2 },
   x: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   body: { padding: 18, gap: 10 },
+  foot: { paddingHorizontal: 18, paddingTop: 12, gap: 12, alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth },
 });
