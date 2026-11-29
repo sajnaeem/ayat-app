@@ -96,6 +96,9 @@ export const SUPPORT = [
 /** The opening order for a brand-new user with no mood picked. */
 const BASE = ['94:5-6', '2:255', '13:28', '39:53', '2:186', '112:1-4', '65:2-3', '93:3-5', '2:286', '20:25-28', '3:139', '2:152', '55:13', '14:7', '21:87', '17:23-24', '2:153', '49:13', '3:8', '103:1-3', '25:63', '2:201', '40:60', '3:185'];
 
+/** The first three ayat for someone new to Islam on their first visit (from the ayat already chosen for that mood; needs a scholar's check). */
+const NEW_FIRST = ['94:5-6', '2:186', '39:53'];
+
 /** Different every time the app opens, so the feed (and each mood) comes in a fresh order each visit. */
 const SESSION = Math.floor(Math.random() * 1_000_000_007);
 
@@ -117,12 +120,15 @@ export function feedRound(round: number, mood: MoodId | null, liked: string[], f
   for (const k of liked) pool.find((v) => v.k === k)?.tags.forEach((t) => (affinity[t] = (affinity[t] || 0) + 1));
   const r = seeded(SESSION + round * 7919);
   const plain = fresh && round === 0 && !mood && liked.length === 0;
+  const welcome = fresh && round === 0 && mood === 'newmuslim';
   return pool.map((v) => {
     let score = r() * 0.9;
     if (mood && v.tags.includes(mood)) score += 4;
     score += Math.min(2, v.tags.reduce((a, t) => a + (affinity[t] || 0), 0) * 0.35);
     // A new user with no mood sees the opening sequence first, then everything else.
     if (plain) score = BASE.includes(v.k) ? 1000 - BASE.indexOf(v.k) : score;
+    // Someone new to Islam who has read nothing yet opens on ease, nearness and mercy (Saj, 29 Nov 2026), then the rest in any order.
+    if (welcome && NEW_FIRST.includes(v.k)) score = 1000 - NEW_FIRST.indexOf(v.k);
     return { v, score };
   })
     .sort((a, b) => b.score - a.score)
