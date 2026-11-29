@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { fireConfetti } from '@/components/Confetti';
 import { useExplain } from '@/components/Explain';
 import { GoldStar } from '@/components/Gold';
@@ -54,6 +54,8 @@ export function Today({ pal }: { pal: Palette }) {
   };
 
   const { goal, read, tasbeeh } = deeds;
+  // On the smallest phones the five pills ran onto a second line (Isha alone); a little less padding keeps them together.
+  const narrow = useWindowDimensions().width < 390;
 
   const dow = now.getDay();
   const extra: Extra =
@@ -122,11 +124,11 @@ export function Today({ pal }: { pal: Palette }) {
             <Text style={[styles.itemTitle, { color: pal.text, flex: 1 }]}>Pray the five prayers</Text>
             <Info pal={pal} label="What is salah?" onPress={() => explain('salah')} />
           </View>
-          <View style={styles.prayers}>
+          <View style={[styles.prayers, narrow && { gap: 4 }]}>
             {PRAYERS.map((p) => {
               const on = has(p.id);
               return (
-                <Pressable key={p.id} onPress={() => toggle(p.id)} hitSlop={4} style={[styles.prayer, { borderColor: on ? pal.accent : edgeOf(pal), backgroundColor: on ? pal.accent : 'transparent' }]} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={`${p.name} prayed`}>
+                <Pressable key={p.id} onPress={() => toggle(p.id)} hitSlop={4} style={[styles.prayer, narrow && { paddingHorizontal: 7 }, { borderColor: on ? pal.accent : edgeOf(pal), backgroundColor: on ? pal.accent : 'transparent' }]} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={`${p.name} prayed`}>
                   <Text style={[styles.prayerText, { color: on ? pal.onAccent : pal.muted }]}>{p.name}</Text>
                 </Pressable>
               );
