@@ -103,7 +103,7 @@ export function Today({ pal }: { pal: Palette }) {
 
   // Someone coming back to Allah (their journey answer) shouldn't open on a "0/6" scoreboard:
   // until the day's first tick, a kinder line and no count (Saj, 23 Nov 2026).
-  const gentle = prefs.journey?.journey === 'returning' && count === 0;
+  const gentle = (prefs.journey?.journey === 'returning' || prefs.journey?.journey === 'new') && count === 0;
 
   return (
     <View style={[styles.card, { backgroundColor: pal.surface, borderColor: all ? gold : pal.line }]}>
