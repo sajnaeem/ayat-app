@@ -100,11 +100,9 @@ Things learned about testing:
 
 ## Proposals for Saj (he decides; newest first)
 
-**13. The gentle Daily deeds for people new to Islam too.** Today only readers who answered "come back to Allah" get "Start with one. Whatever you do today counts." and no "0/6" until their first deed (proposal 6). Amina, a month into Islam and still learning how to pray, opens the Prayer tab on "0/6" and five empty prayer boxes. Suggest the same gentle version when the journey answer is "new to Islam" (and perhaps "exploring"). One line in Today.tsx, no new words. Not built without asking because it changes who a product decision applies to. Evidence: the 29 Nov walk; the streak research above; Yaqeen's call for care after conversion.
+None waiting.
 
-**12. Choose the first ayah a new Muslim sees.** For the "New to Islam" mood the 17 chosen ayat come in a fresh order each visit. On 29 Nov Amina's very first card, straight after "your new beginning is a clean page", was 3:185 ("Every soul will taste death…"); other visits opened on 94:5–6, 2:186, 49:13 or 4:1. Suggest Saj (with a scholar) picks two or three to always come first from the ones already chosen, e.g. 94:5–6, 2:186, 39:53, with the rest in any order after. Religious curation, so not the loop's to decide. Evidence: the 29 Nov walk; the first-time readers' accounts above ("the door of beauty", then mercy).
-
-(Proposals 1–5 were approved and built on 22 Nov 2026, proposal 6 on 23 Nov, proposal 7 on 24 Nov, proposals 8 and 9 on 25 Nov, proposals 10 and 11 on 28 Nov: see the run log. 12 and 13 are waiting.)
+(Proposals 1–5 were approved and built on 22 Nov 2026, proposal 6 on 23 Nov, proposal 7 on 24 Nov, proposals 8 and 9 on 25 Nov, proposals 10 and 11 on 28 Nov: see the run log. 12 and 13 on 29 Nov: see the run log.)
 
 ## Backlog the loop can do itself
 
@@ -127,6 +125,7 @@ Things learned about testing:
 - Changed: (1) on the smallest phones Daily deeds' five prayer pills ran onto two lines with Isha alone underneath; under 390 px wide they have a little less padding and sit on one line (`narrow` in Today.tsx; wider phones unchanged; tapping Fajr still ticks it); (2) the share sheet's "Share image" and "Share as text instead" now stay in view at the foot of the sheet while the picture, colours and greetings scroll above (`footer` on `Sheet`; checked at 375×667 and 393×852). This closes the 28 Nov backlog item; before, on a small phone the button was a scroll away with no sign the sheet scrolled.
 - As Amina: "It said my new beginning is a clean page and I nearly cried, and the prayer guide with the little figure and the meaning of every phrase is what I've been piecing together from videos. But the first verse it showed me straight after was about every soul tasting death, and then the Prayer page said 0/6 with five empty boxes, and for a second I felt behind before I'd started."
 - Research: converts after the shahadah (Yaqeen, Cambridge, Pew), above. New proposals 12 and 13.
+- **Proposals 12 and 13 approved by Saj the same day ("approve") and built.** 12: a new Muslim who has read nothing yet opens on 94:5–6, then 2:186, then 39:53 (`NEW_FIRST` in quran.ts; only on the first visit, `fresh`, so later visits still come in a fresh order; the three were the loop's suggestion from the ayat already chosen for that mood, so they go on the scholar's review list). Checked four times: every first card was 94:5–6. 13: the gentle Daily deeds ("Start with one…", no 0/6 until the first deed) now also shows for the journey answer "new to Islam" (`gentle` in Today.tsx). Not extended to "exploring": ask if wanted.
 - Could not test: sound and recitation (the guided prayer, the surah lesson's reciter and microphone), signed-in features, Ask's answers, the real share sheet.
 - Testing notes: addresses that open by `goto:`: `/pray/meaning`, `/pray/learn` (the lesson), `/pray/fajr` (pray along), `/learn/108` (a surah lesson). For a sister in saved settings add `"prayFigure":"sister"` as well as `"gender":"sister"`. At 375×667 the Fajr pill is at about `xy:95,170` after `last:Prayer`, `move:180,300`, `scroll:450`. The newcomer feed opens on a different ayah every visit, so before and after screenshots of the feed never match: compare the layout, not the ayah.
 
