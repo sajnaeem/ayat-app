@@ -51,7 +51,7 @@ function Seg<T extends string | number | boolean>({ pal, label, items, value, on
             <Pressable
               key={String(it.id)}
               onPress={() => onPick(it.id)}
-              style={[styles.btn, on && { backgroundColor: pal.surface, shadowOpacity: 0.08 }]}
+              style={[styles.btn, on && { backgroundColor: pal.dark ? mix(pal.bg, pal.text, 0.22) : pal.surface, shadowOpacity: 0.08 }]}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
               accessibilityLabel={`${label}: ${it.label}`}
