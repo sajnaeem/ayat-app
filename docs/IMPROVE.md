@@ -57,7 +57,7 @@ EXPO_OFFLINE=1 npx expo export --platform web --output-dir <scratchpad>/webx
 ROOT=<scratchpad>/webx node scripts/qa/walk.js <name> <startPath> '<json list of actions>' ['<json localStorage>']
 ```
 
-`scripts/qa/walk.js` serves the export (the folder in `ROOT`, default /tmp/webx; use the session's scratchpad folder), opens it at 393×852 (set `W`/`H` for other phones, e.g. `W=375 H=667`), runs the actions and saves a screenshot after each in `scripts/qa/shots/` (not committed). Actions: `click:text`, `clickx:exact text`, `last:text` (use for tab bar labels), `fill:text`, `xy:x,y`, `scroll:px`, `wait:ms`, `goto:/path`, `key:Enter`.
+`scripts/qa/walk.js` serves the export (the folder in `ROOT`, default /tmp/webx; use the session's scratchpad folder), opens it at 393×852 (set `W`/`H` for other phones, e.g. `W=375 H=667`), runs the actions and saves a screenshot after each in `scripts/qa/shots/` (not committed). Actions: `click:text`, `clickx:exact text`, `last:text` (use for tab bar labels), `fill:text`, `xy:x,y`, `scroll:px`, `card:n` (jumps the feed to its nth card, 0 first; the wheel only scrolls inside a long card), `wait:ms`, `goto:/path`, `key:Enter`.
 
 Things learned about testing:
 - `click:` takes the first match anywhere in the text, so `click:Sister` hits "…for sisters or brothers". Use `clickx:` for exact labels.
@@ -102,9 +102,9 @@ Things learned about testing:
 
 ## Proposals for Saj (he decides; newest first)
 
-**14. After the journey questions, let the first ayah come before "What's on your heart today?"** (30 Nov 2026). Today a reader who answers the questions (name, brother/sister, journey, Arabic, six cards, the sharing question, the save-your-journey sign-up) lands on the feed with the mood picker already open over it: a twelfth question before the first ayah. People who skip the questions already see ayat first, with the picker opening at the third card (proposal 5, 22 Nov). The proposal: do the same for everyone. Evidence: only the tester's own walk as Bilal (the picker covered the feed straight after the sign-up screen), plus the 22 Nov finding that led to proposal 5; no outside source. It changes the 10 Nov "picker on first open" decision, so it needs Saj's yes.
+None waiting.
 
-(Proposals 1–5 were approved and built on 22 Nov 2026, proposal 6 on 23 Nov, proposal 7 on 24 Nov, proposals 8 and 9 on 25 Nov, proposals 10 and 11 on 28 Nov: see the run log. 12 and 13 on 29 Nov: see the run log.)
+(Proposals 1–5 were approved and built on 22 Nov 2026, 6 on 23 Nov, 7 on 24 Nov, 8 and 9 on 25 Nov, 10 and 11 on 28 Nov, 12 and 13 on 29 Nov, 14 on 30 Nov: see the run log.)
 
 ## Backlog the loop can do itself
 
@@ -128,6 +128,7 @@ Things learned about testing:
 - Changed: (1) in Bold dark the chosen option in the feed's Aa sheet (transliteration, text size, speed, auto scroll) was a slightly darker box that could hardly be told from the rest; it is now a clearly lighter one (`Seg` in ReadingSheet.tsx; light look unchanged). (2) **Built without asking (small-proposals rule):** on the Ask tab the group of starter questions closest to the reader comes first: "Coming back" for the journey answer `returning`, "Understanding" for `exploring`; everyone else keeps New to Islam first. Same groups, questions and colours, only the order (`starters` in `(tabs)/ask.tsx`).
 - As Bilal: "It still doesn't tell me off, and the Prayer page saying 'Start with one' instead of a score is the reason I'd open it tomorrow. But I answered about ten things and then it asked me how I was feeling before I'd seen a single verse, and on the Ask page I had to look past questions for new Muslims to find mine."
 - Research: notifications and kindness after a lapse, above. New proposal 14.
+- **Proposal 14 approved by Saj the same day ("approved") and built:** everyone now sees ayat first; the "What's on your heart today?" picker opens at the third card for people who answered the journey questions too (the sheet no longer starts open; one rule in `(tabs)/index.tsx`). People new to Islam or exploring are unchanged (their mood is set by the journey). Checked: after the whole journey as Bilal the feed opens on 94:5–6 with no sheet, and the picker opens on reaching the third card.
 - Could not test: sound and recitation, a story's narration, signed-in features, Ask's answers, notifications.
 - Testing notes: for a persona who answered the journey use `"journey":{"journey":"returning"}` (or `new`, `exploring`, `growing`) in saved settings and leave out `journeySkipped`. The Aa sheet opens with `clickx:Aa`; mood ids include `forgiveness` and `anxious`. The web-fetch helper could read yougov.com, fastcompany.com, braze.com, research.birmingham.ac.uk and inclusivemosque.org; pubmed still returns an empty page.
 

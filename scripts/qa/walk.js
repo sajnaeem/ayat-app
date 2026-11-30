@@ -30,6 +30,7 @@ const srv = http.createServer((q, r) => { let p = path.join(root, decodeURICompo
       else if (k === 'xy') { const [x, y] = v.split(',').map(Number); await p.mouse.click(x, y); }
       else if (k === 'move') { const [x, y] = v.split(',').map(Number); await p.mouse.move(x, y); }
       else if (k === 'key') await p.keyboard.press(v);
+      else if (k === 'card') await p.evaluate((n) => { const els = [...document.querySelectorAll('div')].filter((e) => e.scrollHeight > e.clientHeight * 2.5 && e.clientHeight > 500 && /auto|scroll/.test(getComputedStyle(e).overflowY)); const e = els.sort((x, y) => y.scrollHeight - x.scrollHeight)[0]; if (e) e.scrollTop = n * e.clientHeight; }, +v);
     } catch (e) { console.log('  !! failed', a, e.message.split('\n')[0].slice(0, 120)); }
     await p.waitForTimeout(k === 'wait' ? 100 : 1300); await snap(a);
   }
