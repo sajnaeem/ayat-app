@@ -43,6 +43,10 @@ export default function AskTab() {
   const [busy, setBusy] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const signedIn = acct.status === 'signedIn';
+  // The questions closest to the reader come first: "Coming back" for someone returning, "Understanding" for someone exploring.
+  // Same groups, same questions and colours; only the order changes.
+  const mine = prefs.journey?.journey === 'returning' ? 'Coming back' : prefs.journey?.journey === 'exploring' ? 'Understanding' : null;
+  const starters = ISLAM_STARTERS.map((g, gi) => ({ g, gi })).sort((x, y) => Number(y.g.title === mine) - Number(x.g.title === mine));
   // The tab bar floats over the page: leave room for it, except while the keyboard covers it.
   const barSpace = useTabBarSpace();
   const [typing, setTyping] = useState(false);
@@ -137,7 +141,7 @@ export default function AskTab() {
                 Ask anything, the way you’d ask a friend who knows. Where Munib has a source, it’s shown under the answer. For something about your own situation, your local imam is the best person to confirm with.
               </Text>
             </View>
-            {ISLAM_STARTERS.map((g, gi) => {
+            {starters.map(({ g, gi }) => {
               const colour = [pal.pop.teal, pal.pop.amber, pal.pop.violet][gi % 3];
               return (
                 <View key={g.title} style={{ gap: 10 }}>
