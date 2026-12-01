@@ -66,7 +66,7 @@ export default function LearnList() {
                 <Text style={[styles.small, { color: pal.muted }]}>
                   {l.meaning} · {l.ayat.length} ayat · {l.words} words{part && !done ? ` · ${part} of ${l.ayat.length} learned` : ''}
                 </Text>
-                <Text style={[styles.small, { color: pal.text }]} numberOfLines={2}>
+                <Text style={[styles.small, { color: pal.text }]}>
                   {l.note}
                 </Text>
               </View>
