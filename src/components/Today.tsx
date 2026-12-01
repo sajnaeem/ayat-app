@@ -5,6 +5,7 @@ import { Alert, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'r
 import { fireConfetti } from '@/components/Confetti';
 import { useExplain } from '@/components/Explain';
 import { GoldStar } from '@/components/Gold';
+import { Scaled } from '@/components/Scaled';
 import { Icon } from '@/components/Icon';
 import { SNIPPETS } from '@/data/snippets';
 import { showFeed } from '@/lib/nav';
@@ -145,7 +146,7 @@ export function Today({ pal }: { pal: Palette }) {
             </Pressable>
             <Pressable onPress={it.auto ? it.open : () => toggle(it.id)} style={{ flex: 1, gap: 1 }}>
               <Text style={[styles.itemTitle, { color: pal.text }, it.done && { color: pal.muted }]}>{it.title}</Text>
-              <Text style={[styles.itemSub, { color: pal.muted }]}>{it.sub}</Text>
+              <Scaled style={[styles.itemSub, { color: pal.muted }]}>{it.sub}</Scaled>
             </Pressable>
             <Info pal={pal} label={`About: ${it.title}`} onPress={() => explain(it.info)} />
             {!!it.open && (
@@ -165,7 +166,7 @@ export function Today({ pal }: { pal: Palette }) {
               <Icon name="moon" size={20} color={pal.accent} />
               <View style={{ flex: 1, gap: 1 }}>
                 <Text style={[styles.itemTitle, { color: pal.text }]}>Tomorrow is {tomorrowFast}</Text>
-                <Text style={[styles.itemSub, { color: pal.muted }]}>A sunnah fast day. Fasting? Eat suhoor before Fajr.</Text>
+                <Scaled style={[styles.itemSub, { color: pal.muted }]}>A sunnah fast day. Fasting? Eat suhoor before Fajr.</Scaled>
               </View>
               <Info pal={pal} label="Why fast on Mondays and Thursdays?" onPress={() => explain('sunnahfast')} />
             </View>
