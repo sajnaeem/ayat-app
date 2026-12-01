@@ -5,7 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/Avatar';
 import { GoldStar } from '@/components/Gold';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { useToast } from '@/components/Toast';
+import { CIRCLE_TALK } from '@/data/circleTalk';
 import { juzStart } from '@/data/mushaf';
 import { useAccount } from '@/lib/account';
 import { Circle, circleDetail, circleLink, daysUntil, deleteCircle, familyAyah, leaveCircle, markCircle, niceDate, seenSalaams, sendSalaam, setCircleStart, shiftDate } from '@/lib/circles';
@@ -224,6 +226,12 @@ function Family({ c, pal, read, lang, onRead, onOpen }: { c: Circle; pal: Palett
       <Text style={[styles.ar, { color: pal.text }]}>{v.ar.map((a) => a[0]).join(' ')}</Text>
       <Text style={[styles.tr, { color: pal.text }]}>{tr.join(' ')}</Text>
       <Text style={[styles.small, { color: pal.muted }]}>{v.name} {v.k}</Text>
+      {!!CIRCLE_TALK[v.k] && (
+        <View style={{ backgroundColor: mix(pal.surface, pal.gold, 0.1), borderRadius: 14, padding: 14, gap: 6 }}>
+          <Text style={[styles.eyebrow, { color: pal.gold }]}>TALK ABOUT IT</Text>
+          <Scaled style={[styles.talk, { color: pal.text }]}>{CIRCLE_TALK[v.k]}</Scaled>
+        </View>
+      )}
       <View style={{ flexDirection: 'row', gap: 8 }}>
         {read ? (
           <View style={[styles.btn, { flex: 1, backgroundColor: mix(pal.surface, pal.accent, 0.14), flexDirection: 'row', gap: 6 }]}>
@@ -340,6 +348,7 @@ const styles = StyleSheet.create({
   salaamAr: { fontFamily: fonts.arabic, fontSize: 20, lineHeight: 34 },
   ar: { fontFamily: fonts.arabic, fontSize: 27, lineHeight: 52, textAlign: 'right', writingDirection: 'rtl' },
   tr: { fontFamily: fonts.read, fontSize: 17, lineHeight: 26 },
+  talk: { fontFamily: fonts.read, fontSize: 16, lineHeight: 23 },
   btn: { borderRadius: 12, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   btnText: { fontFamily: fonts.uiBold, fontSize: 15 },
   light: { width: 16, height: 16, borderRadius: 8, borderWidth: 1.5 },
