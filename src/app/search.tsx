@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { showFeed } from '@/lib/nav';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Hit, isArabic, searchQuran, warmSearch } from '@/lib/quranSearch';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
@@ -26,7 +26,7 @@ const POPULAR = [18, 36, 67, 55, 56, 1, 112];
 export default function Search() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
-  const narrow = useWindowDimensions().width < 390; // iPhone SE: the long hint was cut off
+  const narrow = useWindowDimensions().width < 410; // the long hint was cut off on all but the widest phones
   const router = useRouter();
   const prefs = usePrefs();
   const acct = useAccount();
@@ -139,7 +139,7 @@ export default function Search() {
             autoCorrect={false}
             autoCapitalize="none"
             returnKeyType="search"
-            style={[styles.input, { color: pal.text }]}
+            style={[styles.input, { color: pal.text }, webNoRing]}
             accessibilityLabel="Search"
           />
           {!!q && (
@@ -275,6 +275,10 @@ export default function Search() {
               </>
             )}
 
+            {tab === 'posts' && !online && (
+              <Row pal={pal} icon="user" title="Sign in to find people and posts" sub="Free account" onPress={() => router.push({ pathname: '/signin', params: { why: 'profile' } })} />
+            )}
+
             {show('posts') && online && (
               <>
                 {tab === 'all' && !!posts?.length && <Label pal={pal} text="Posts" />}
@@ -327,6 +331,9 @@ export default function Search() {
 function Label({ pal, text }: { pal: Palette; text: string }) {
   return <Text style={[styles.label, { color: pal.text }]}>{text}</Text>;
 }
+
+// On the web the browser draws its own box round a focused input, inside Munib's rounded search field.
+const webNoRing = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 
 function Row({ pal, icon, num, title, sub, right, onPress }: { pal: Palette; icon?: 'book' | 'heart' | 'user'; num?: number; title: string; sub?: string; right?: string; onPress: () => void }) {
   return (
