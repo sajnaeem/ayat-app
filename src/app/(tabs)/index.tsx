@@ -1137,7 +1137,7 @@ export default function Feed() {
 
       <Sheet visible={sheet === 'context'} onClose={() => setSheet(null)} title={contextVerse ? `${contextVerse.name} ${contextVerse.k}` : 'Context'} pal={pal}>
         <Text style={[styles.note, { color: pal.text }]}>{contextVerse?.note}</Text>
-        <Text style={[styles.optSub, { color: pal.muted }]}>Summary drawn from classical tafsir. The launch version will show a licensed tafsir with full citations.</Text>
+        <Text style={[styles.optSub, { color: pal.muted }]}>A short summary drawn from classical tafsir. For the full commentary, tap Tafsir.</Text>
       </Sheet>
 
       <ShareSheet verse={shareVerse} lang={prefs.lang} pal={pal} onClose={() => setShareVerse(null)} />

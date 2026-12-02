@@ -104,9 +104,9 @@ Things learned about testing:
 
 ## Proposals for Saj (he decides; newest first)
 
-**16. The Context note's small print reads as unfinished.** Under every Context note on an ayah card is the line "Summary drawn from classical tafsir. The launch version will show a licensed tafsir with full citations." Tom read "the launch version" as "this isn't the real app yet", and Apple's rule 2.1 (CLAUDE.md, App Store rules) says no "coming soon" wording at review. The licensed tafsir it promises is already there (the Tafsir button, Ibn Kathir). Suggested: "A short summary drawn from classical tafsir. For the full commentary, tap Tafsir." It is wording about where religious content comes from, so it waits for Saj's yes (reply "do proposal 16", or send the wording he prefers).
+None waiting.
 
-(Earlier proposals: 1–5 were approved and built on 22 Nov 2026, 6 on 23 Nov, 7 on 24 Nov, 8 and 9 on 25 Nov, 10 and 11 on 28 Nov, 12 and 13 on 29 Nov, 14 on 30 Nov, 15 on 1 Dec: see the run log.)
+(Earlier proposals: 1–5 were approved and built on 22 Nov 2026, 6 on 23 Nov, 7 on 24 Nov, 8 and 9 on 25 Nov, 10 and 11 on 28 Nov, 12 and 13 on 29 Nov, 14 on 30 Nov, 15 on 1 Dec, 16 on 2 Dec: see the run log.)
 
 ## Backlog the loop can do itself
 
@@ -133,6 +133,7 @@ Things learned about testing:
 - Changed (one commit, `search.tsx`): (1) for a guest the Posts tab of search was a blank page; it now shows the same "Sign in to find people and posts" row as People. (2) The hint in the search box was cut off on ordinary iPhones too ("…people, post"), not only the smallest: the shorter hint now shows under 410 px wide, the long one on the widest phones (checked at 375, 393 and 430). On the web the browser's own square focus box inside the rounded search field is gone. Nothing built under the small-proposals rule.
 - As Tom: "I typed 'mercy' and got 143 verses with the word lit up, which is the first time a religious app has answered me like a search engine. Saving a verse without being asked who I am felt respectful. But the little note under 'Context' says 'the launch version will show…', and that made me wonder if I was looking at something half-built."
 - Research: how people find apps and letting them in first, above. New proposal 16.
+- **Proposal 16 approved by Saj the same day ("approved") and built:** the small print under every Context note now reads "A short summary drawn from classical tafsir. For the full commentary, tap Tafsir." (it said "The launch version will show a licensed tafsir with full citations"; `(tabs)/index.tsx`).
 - Could not test: sound and recitation, the real WhatsApp preview of a shared link, signed-in features, Ask's answers.
 - Testing notes: `clickx:Reflect`, `clickx:Save`, `clickx:Memorise`, `clickx:Context` work on the first feed card. A shared link with saved guest settings opens straight on the Quran tab. The web-fetch helper read mobileaction.co, ads.apple.com, business.google.com, auth0.com (second-hand figures from 2012–13, not used) and substack.com. A run that starts in `scripts/qa/shots` after `cd`: use full paths.
 
