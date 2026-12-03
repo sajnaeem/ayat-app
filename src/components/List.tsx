@@ -2,6 +2,7 @@ import type React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ART, ArtName } from '@/lib/art';
 import { Icon, IconName } from './Icon';
+import { Scaled } from './Scaled';
 import { usePaint, type Scene } from '@/lib/paint';
 import { fonts, mix, Palette, popFor } from '@/lib/theme';
 
@@ -35,8 +36,8 @@ export function Row({
         <Icon name={icon} size={18} color={pal.bold && pal.dark && !danger ? '#FFFFFF' : highlight ? pal.onAccent : tint} strokeWidth={pal.bold ? 2 : undefined} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[styles.rowTitle, { color: danger ? DANGER : pal.text }]}>{title}</Text>
-        {!!sub && <Text style={[styles.sub, { color: pal.muted }]}>{sub}</Text>}
+        <Scaled style={[styles.rowTitle, { color: danger ? DANGER : pal.text }]}>{title}</Scaled>
+        {!!sub && <Scaled style={[styles.sub, { color: pal.muted }]}>{sub}</Scaled>}
       </View>
       {!!value && <Text style={[styles.value, { color: valueColor ?? pal.muted }]}>{value}</Text>}
       {!!onInfo && (
