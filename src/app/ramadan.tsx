@@ -7,6 +7,7 @@ import { useExplain } from '@/components/Explain';
 import { GoldStar } from '@/components/Gold';
 import { Icon } from '@/components/Icon';
 import { Group, Row, Section } from '@/components/List';
+import { Scaled } from '@/components/Scaled';
 import { DUA_TOPICS, type Dua } from '@/data/duas';
 import { juzStart } from '@/data/mushaf';
 import { DUA_IDS, FOOD_RULES, HEALTH_NOTE, IFTAR, QADR_DUA, QADR_SRC, SLEEP_TIPS, SUHOOR, type Meal } from '@/data/ramadan';
@@ -125,12 +126,12 @@ export default function Ramadan() {
               <View style={styles.timeBox}>
                 <Text style={styles.timeLabel}>SUHOOR ENDS</Text>
                 <Text style={styles.timeBig}>{times ? hm(times.fajr) : '–'}</Text>
-                <Text style={styles.timeSub}>Fajr</Text>
+                <Scaled style={styles.timeSub}>Fajr</Scaled>
               </View>
               <View style={styles.timeBox}>
                 <Text style={styles.timeLabel}>IFTAR</Text>
                 <Text style={styles.timeBig}>{times ? hm(times.maghrib) : '–'}</Text>
-                <Text style={styles.timeSub}>Maghrib</Text>
+                <Scaled style={styles.timeSub}>Maghrib</Scaled>
               </View>
             </View>
           )}
@@ -147,7 +148,7 @@ export default function Ramadan() {
           )}
           {r.phase !== 'eid' && (
             <View style={{ gap: 8, marginTop: 16 }}>
-              <Text style={styles.heroNote}>Ramadan begins when the new moon is sighted, so your mosque may start a day either side:</Text>
+              <Scaled style={styles.heroNote}>Ramadan begins when the new moon is sighted, so your mosque may start a day either side:</Scaled>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 {([[-1, 'A day earlier'], [0, 'As calculated'], [1, 'A day later']] as const).map(([v, label]) => (
                   <Pressable key={v} onPress={() => setShift(v)} style={[styles.shift, mine.shift === v && { backgroundColor: GOLD, borderColor: GOLD }]} accessibilityRole="button" accessibilityState={{ selected: mine.shift === v }}>
@@ -207,7 +208,7 @@ export default function Ramadan() {
                 <Text style={styles.qadrAr}>{QADR_DUA.ar}</Text>
                 <Text style={[styles.body, { color: GOLD }]}>{QADR_DUA.tl}</Text>
                 <Text style={[styles.body, { color: '#FFFFFF' }]}>{QADR_DUA.en}</Text>
-                <Text style={[styles.small, { color: 'rgba(255,255,255,0.6)' }]}>Quran 97:3 · Sahih al-Bukhari 2017 · {QADR_SRC}</Text>
+                <Scaled style={[styles.small, { color: 'rgba(255,255,255,0.6)' }]}>Quran 97:3 · Sahih al-Bukhari 2017 · {QADR_SRC}</Scaled>
                 <Pressable onPress={() => explain('qadr')} hitSlop={8} accessibilityRole="button">
                   <Text style={[styles.linkText, { color: GOLD }]}>What is Laylat al-Qadr?</Text>
                 </Pressable>
@@ -310,7 +311,7 @@ export default function Ramadan() {
             </View>
           ))}
         </View>
-        <Text style={[styles.small, { color: pal.muted }]}>{HEALTH_NOTE}</Text>
+        <Scaled style={[styles.small, { color: pal.muted }]}>{HEALTH_NOTE}</Scaled>
           </>
         )}
 
@@ -345,7 +346,7 @@ export default function Ramadan() {
                 <Legend pal={pal} colour={pal.accent} label="Fasted" />
                 <Legend pal={pal} colour={mix(pal.surface, pal.gold, 0.5)} label="To make up" />
               </View>
-              <Text style={[styles.small, { color: pal.muted }]}>Kept on this phone only. No streaks: every fast counts on its own.</Text>
+              <Scaled style={[styles.small, { color: pal.muted }]}>Kept on this phone only. No streaks: every fast counts on its own.</Scaled>
             </View>
           </>
         )}
@@ -386,7 +387,7 @@ function PlanRow({ pal, at, what, note, last }: { pal: Palette; at: string; what
       <Text style={[styles.planAt, { color: pal.accent }]}>{at}</Text>
       <View style={{ flex: 1 }}>
         <Text style={[styles.tipTitle, { color: pal.text }]}>{what}</Text>
-        <Text style={[styles.small, { color: pal.muted }]}>{note}</Text>
+        <Scaled style={[styles.small, { color: pal.muted }]}>{note}</Scaled>
       </View>
     </View>
   );
@@ -409,7 +410,7 @@ function DuaCard({ pal, label, d, src, showTl }: { pal: Palette; label: string; 
       <Text style={[styles.ar, { color: pal.text }]}>{d.ar}</Text>
       {showTl && !!d.tl && <Text style={[styles.body, { color: pal.accent }]}>{d.tl}</Text>}
       <Text style={[styles.body, { color: pal.text }]}>{d.en}</Text>
-      <Text style={[styles.small, { color: pal.muted }]}>{src}</Text>
+      <Scaled style={[styles.small, { color: pal.muted }]}>{src}</Scaled>
     </View>
   );
 }
@@ -418,7 +419,7 @@ function Legend({ pal, colour, label }: { pal: Palette; colour: string; label: s
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
       <View style={{ width: 12, height: 12, borderRadius: 4, backgroundColor: colour }} />
-      <Text style={[styles.small, { color: pal.muted }]}>{label}</Text>
+      <Scaled style={[styles.small, { color: pal.muted }]}>{label}</Scaled>
     </View>
   );
 }
