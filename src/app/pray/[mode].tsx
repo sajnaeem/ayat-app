@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { LEARN } from '@/data/learn';
 import { Beat, LEARN_ORDER, PRAYERS, prayerBeats, SalahStep, STEPS, Words } from '@/data/salah';
+import { PARKED } from '@/lib/launch';
 import { SITE } from '@/lib/site';
 import { poseArt } from '@/lib/art';
 import { ayahAudio } from '@/lib/audio';
@@ -176,7 +177,7 @@ export default function PrayStepper() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.rowTitle, { color: pal.text }]}>{guide === 'off' ? 'Guide me with recitation' : guide === 'on' ? 'Guiding you' : 'Paused'}</Text>
-                <Text style={[styles.small, { color: pal.muted }]}>{guide === 'off' ? 'Hear each step recited, moving on by itself' : now?.ayah != null ? `Reciting ayah ${now.ayah + 1}` : now?.clip ? 'Listen and say it with the recording' : 'Moving to the next step…'}</Text>
+                <Text style={[styles.small, { color: pal.muted }]}>{guide === 'off' ? (PARKED.reciterClips ? 'Hear al-Fatihah and your surah recited, moving on by itself' : 'Hear each step recited, moving on by itself') : now?.ayah != null ? `Reciting ayah ${now.ayah + 1}` : now?.clip ? 'Listen and say it with the recording' : 'Moving to the next step…'}</Text>
               </View>
               <Pressable onPress={() => setGuide((g) => (g === 'on' ? 'paused' : 'on'))} style={[styles.listen, { backgroundColor: pal.text }]} accessibilityRole="button" accessibilityLabel={guide === 'on' ? 'Pause the guide' : 'Start the guide'}>
                 <Icon name={guide === 'on' ? 'pause' : 'play'} size={16} color={pal.bg} fill={guide !== 'on'} />
@@ -228,7 +229,7 @@ export default function PrayStepper() {
             <Recite pal={pal} s={surah} key={surah} guided={guide !== 'off' ? now?.ayah ?? -1 : undefined} />
           </View>
         )}
-        {step.say?.map((w, k) => <Say key={k} pal={pal} w={w} lit={!!w.clip && now?.clip === w.clip} />)}
+        {step.say?.map((w, k) => <Say key={k} pal={pal} w={w} lit={!PARKED.reciterClips && !!w.clip && now?.clip === w.clip} />)}
 
         {!!step.differs && (
           <View style={[styles.differs, { borderColor: pal.line }]}>
@@ -350,7 +351,7 @@ async function stepItems(step: SalahStep, surah: number): Promise<Item[]> {
       } catch {}
     }
   }
-  for (const w of step.say ?? []) if (w.clip) out.push({ url: clipUrl(w.clip), clip: w.clip });
+  if (!PARKED.reciterClips) for (const w of step.say ?? []) if (w.clip) out.push({ url: clipUrl(w.clip), clip: w.clip });
   return out;
 }
 /** How long to wait after a step before moving on (time to get into position, or for steps said quietly). */

@@ -30,6 +30,7 @@ These count towards the 3 changes a run. Each one is checked like any other chan
 
 ## What it must NOT change (write a proposal for Saj instead)
 
+- Anything parked for launch in `src/lib/launch.ts` (Live TV and radio, the reciter's recordings, Mosques near you, the gathering's AI voice): never switch one back on, and don't propose it until Saj has the permission or key it needs.
 - Anything under "Product decisions" in `CLAUDE.md`, pricing, ads, accounts policy, the mission wording.
 - **Religious content of any kind**: Quran text or translations, hadith, duas, explainers, stories, surah notes, transliterations, rulings, virtue claims. Never add, reword or remove them. Typos in religious text are reported, not fixed.
 - New features, new screens, new tabs, removing a feature.

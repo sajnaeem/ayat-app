@@ -12,6 +12,7 @@ import { Group, Row, Section, Tile, TileGrid } from '@/components/List';
 import { ART, poseArt } from '@/lib/art';
 import { CALC_ROWS, calcDay, hm, nextPrayer, until } from '@/lib/prayertimes';
 import { ramadanNow } from '@/lib/ramadan';
+import { PARKED } from '@/lib/launch';
 import { usePrefs } from '@/lib/store';
 import { fonts, mix, onColour, usePalette } from '@/lib/theme';
 
@@ -129,7 +130,7 @@ export default function PrayerTab() {
             onInfo={() => explain('jamaah')}
             highlight={!prefs.mosque}
           />
-          <Row pal={pal} icon="compass" title="Mosques near you" sub="Nearest first, with directions" onPress={() => router.push('/nearby')} divider />
+          {!PARKED.nearby && <Row pal={pal} icon="compass" title="Mosques near you" sub="Nearest first, with directions" onPress={() => router.push('/nearby')} divider />}
         </Group>
 
         <Section pal={pal} title="Every day" />
@@ -141,7 +142,7 @@ export default function PrayerTab() {
         </TileGrid>
         <Group pal={pal}>
           {!ramadanSoon && <Row pal={pal} icon="moon" title="Ramadan" sub={ramadanSub} onPress={() => router.push('/ramadan')} onInfo={() => explain('ramadan')} />}
-          <Row pal={pal} icon="tv" divider={!ramadanSoon} title="Live from Makkah and Madinah" sub="The two Holy Mosques, and Quran radio" onPress={() => router.push('/live')} />
+          {!PARKED.live && <Row pal={pal} icon="tv" divider={!ramadanSoon} title="Live from Makkah and Madinah" sub="The two Holy Mosques, and Quran radio" onPress={() => router.push('/live')} />}
           <Row pal={pal} icon="bell" title="Prayer times and alerts" sub={s.loc ? 'Calculation, Asr and alerts' : 'Set up for where you are'} onPress={() => router.push('/prayertimes')} onInfo={() => explain('prayertimes')} divider />
         </Group>
         <ExplainIntro id="salah" pal={pal} />

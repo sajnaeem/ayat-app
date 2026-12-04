@@ -15,6 +15,7 @@ import { LEARN } from '@/data/learn';
 import { pageOf } from '@/data/mushaf';
 import { learnedCount, nextToLearn } from '@/lib/learn';
 import { useProgress } from '@/lib/progress';
+import { PARKED } from '@/lib/launch';
 import { usePrefs } from '@/lib/store';
 import { fonts, mix, onColour, Palette, usePalette } from '@/lib/theme';
 
@@ -74,6 +75,7 @@ export default function QuranTab() {
           </View>
           <Icon name="chevron" size={16} color={lp.muted} />
         </Pressable>
+        {!PARKED.live && (
         <Pressable onPress={() => router.push('/live')} style={({ pressed }) => [styles.live, { opacity: pressed ? 0.85 : 1 }]} accessibilityRole="button" accessibilityLabel="Live TV from Makkah and Madinah, and Quran radio">
           <View style={{ flex: 1, gap: 4 }}>
             <View style={styles.livePill}>
@@ -86,6 +88,7 @@ export default function QuranTab() {
           <Image source={ART.kaaba} style={{ width: 58, height: 58 }} resizeMode="contain" accessibilityIgnoresInvertColors />
           <Image source={ART.dome} style={{ width: 50, height: 62, marginLeft: -10 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         </Pressable>
+        )}
         <View style={styles.tools}>
           <Tool pal={pal} icon="book" label="Page view" onPress={() => router.push({ pathname: '/mushaf', params: { page: String(pageOf(at.s, at.a)) } })} />
           <Tool pal={pal} icon="search" label="Search" onPress={() => router.push({ pathname: '/search', params: { tab: 'quran' } })} />

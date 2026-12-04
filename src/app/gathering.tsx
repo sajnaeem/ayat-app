@@ -12,6 +12,7 @@ import { useAccount } from '@/lib/account';
 import { ayahAudio } from '@/lib/audio';
 import { loadChapter, SURAHS, type ChapterAyah } from '@/lib/quran';
 import { stopRadio } from '@/lib/radio';
+import { PARKED } from '@/lib/launch';
 import { SITE } from '@/lib/site';
 import { usePrefs, type GatherPerson } from '@/lib/store';
 import { fonts } from '@/lib/theme';
@@ -55,7 +56,7 @@ export default function Gathering() {
     setWho(p);
     setBeats(list);
     const map = new Map<string, string>();
-    if (g.voice && acct.status === 'signedIn') {
+    if (!PARKED.voice && g.voice && acct.status === 'signedIn') {
       const lines = list.map((b) => (b.kind === 'dua' ? b.en : b.kind === 'surah' ? '' : b.say)).filter(Boolean);
       setPrep({ at: 0, of: lines.length });
       setMode('prep');
@@ -75,7 +76,7 @@ export default function Gathering() {
         map.set(lines[i], r.uri);
         setPrep({ at: i + 1, of: lines.length });
       }
-    } else if (g.voice) {
+    } else if (!PARKED.voice && g.voice) {
       toast('Sign in to hear the English read aloud. For now it will show on screen');
     }
     setVoices(map);
@@ -185,7 +186,7 @@ export default function Gathering() {
               })}
             </View>
             <Scaled style={styles.small}>{GATHER_SURAHS.find((s) => s.s === g.surah)?.note}</Scaled>
-            <View style={[styles.switchRow, { marginTop: 8 }]}>
+            {!PARKED.voice && <View style={[styles.switchRow, { marginTop: 8 }]}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.rowTitle}>Read the English aloud, with their name</Text>
                 <Scaled style={styles.small}>
@@ -193,7 +194,7 @@ export default function Gathering() {
                 </Scaled>
               </View>
               <Switch value={g.voice} onValueChange={(v) => save({ voice: v })} trackColor={{ true: N.gold, false: 'rgba(255,255,255,0.24)' }} ios_backgroundColor="rgba(255,255,255,0.24)" />
-            </View>
+            </View>}
           </View>
 
           <Text style={styles.section}>GOOD TO KNOW</Text>
@@ -204,7 +205,7 @@ export default function Gathering() {
             <Scaled style={styles.small}>
               This doesn’t replace a scholar or imam leading the dua. It is here for the days you’d like to do it together at home. There are no special days: any day is a good day to make dua for them.
             </Scaled>
-            <Scaled style={styles.small}>The Arabic of these duas is said for a man; for a woman the words change, and Munib shows those words (there’s no recording of them yet, so the English is read aloud).</Scaled>
+            <Scaled style={styles.small}>{PARKED.reciterClips ? 'Al-Fatihah and the surah are recited for you. For each dua the Arabic and English are shown, for one of you to read aloud. The Arabic of these duas is said for a man; for a woman the words change, and Munib shows those words.' : 'The Arabic of these duas is said for a man; for a woman the words change, and Munib shows those words (there’s no recording of them yet, so the English is read aloud).'}</Scaled>
           </View>
         </ScrollView>
       )}
@@ -356,7 +357,7 @@ function Player({ who, beats, voices, onEnd, onClose }: { who: GatherPerson; bea
           if (q.current.token !== token) return;
         }
       } else if (beat.kind === 'dua') {
-        if (beat.clip) items.push({ uri: clipUrl(beat.clip) });
+        if (beat.clip && !PARKED.reciterClips) items.push({ uri: clipUrl(beat.clip) });
         if (beat.dua.quran) {
           try {
             items.push({ uri: (await ayahAudio('husary', beat.dua.quran.s, beat.dua.quran.a)).url });

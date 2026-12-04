@@ -91,6 +91,10 @@ supabase/           schema.sql, 002_accounts.sql, 003_feedback.sql, 004_safety.s
 - Never edit `ios/` or `android/` by hand.
 - Islamic content (notes, name meanings, translations) must stay accurate. Prefer omitting to guessing, and flag anything that needs scholarly review.
 
+## Parked for launch (Saj, 4 Dec 2026: "I want to launch asap… if there are things that need permission, e.g. radio, it needs to be removed as it is a blocker. Can park it for the future")
+
+`src/lib/launch.ts` has one switch per parked feature (`PARKED`); the code stays, and a feature comes back by setting its line to false. **Parked:** `live` (Live TV and Quran radio: the Prayer tab row and the Quran tab LIVE card are hidden; needs mp3quran.net's written permission and a stable YouTube stream), `reciterClips` (Hamad Al-Durayhim's recordings of the prayer words and the duas for the deceased: the pray-along guide now recites only al-Fatihah and the chosen surah from Quran Foundation's audio, and A gathering of dua shows each dua for someone to read aloud; needs the reciter's permission), `nearby` (Mosques near you: needs `GEOAPIFY_KEY`), `voice` (the gathering's English AI voice: needs `ELEVENLABS_API_KEY` on a commercial plan). The website's "Live from Makkah" line became "Play any surah on repeat". Still mentioning parked features and to redo before submitting: App Store screenshot 10 (chip "Live from Makkah"). **The daily improve loop must not un-park anything.**
+
 ## Waiting on Saj (check this list at the start of a session and remind him)
 
 - **Install build 1.2.0 (build 6) from TestFlight** (started 14 Nov 2026, auto-submitted). The update with Learn to pray, Live TV and radio, the premium look and anonymous stats was published to runtime 1.2.0 the same day.
