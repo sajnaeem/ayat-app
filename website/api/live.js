@@ -41,6 +41,8 @@ async function findLive(channelId) {
 module.exports = async (req, res) => {
   const c = String((req.query || {}).c || '');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  // Public answer with nothing personal in it: the web app (app.munib.co) asks too, to hide a channel that is off air.
+  res.setHeader('Access-Control-Allow-Origin', '*');
   if (!CHANNELS[c]) {
     res.statusCode = 404;
     return res.end(JSON.stringify({ error: 'unknown channel' }));

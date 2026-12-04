@@ -1,10 +1,12 @@
 import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { GROUPS, Station, STATIONS, TV, TvChannel } from '@/data/live';
 import { ART } from '@/lib/art';
 import { useRadio } from '@/lib/radio';
+import { SITE } from '@/lib/site';
 import { fonts, mix, Palette, usePalette } from '@/lib/theme';
 
 const LIVE_RED = '#E5484D';
@@ -15,6 +17,26 @@ export default function Live() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const radio = useRadio();
+
+  // A channel is only shown as LIVE when it is on air (improve-loop proposal 18, Saj 4 Dec 2026; App Store rule 2.1):
+  // the website knows which video each channel is broadcasting, and a channel it says has nothing on is left out.
+  // Until it answers (or with no internet) both stay, as before.
+  const [offAir, setOffAir] = useState<string[]>([]);
+  useEffect(() => {
+    let gone = false;
+    TV.forEach((c) => {
+      fetch(`${SITE}/api/live?c=${c.id}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (!gone && j && j.id === null) setOffAir((o) => (o.includes(c.id) ? o : [...o, c.id]));
+        })
+        .catch(() => {});
+    });
+    return () => {
+      gone = true;
+    };
+  }, []);
+  const tv = TV.filter((c) => !offAir.includes(c.id));
 
   // Plays inside Munib (src/app/watch.tsx).
   const watch = (c: TvChannel) => {
@@ -31,9 +53,9 @@ export default function Live() {
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: insets.bottom + 120 }}>
-        <Text style={[styles.section, { color: pal.text }]}>Live TV</Text>
+        {tv.length > 0 && <Text style={[styles.section, { color: pal.text }]}>Live TV</Text>}
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          {TV.map((c) => (
+          {tv.map((c) => (
             <Pressable key={c.id} onPress={() => watch(c)} style={({ pressed }) => [styles.tv, { backgroundColor: c.id === 'makkah' ? '#16213A' : '#123B2C', opacity: pressed ? 0.85 : 1 }]} accessibilityRole="button" accessibilityLabel={`Watch live from ${c.name}, ${c.place}`}>
               <LivePill />
               <Image source={ART[c.art]} style={styles.tvArt} resizeMode="contain" accessibilityIgnoresInvertColors />
@@ -48,9 +70,9 @@ export default function Live() {
             </Pressable>
           ))}
         </View>
-        <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>
+        {tv.length > 0 && <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>
           Broadcast around the clock by the Saudi Broadcasting Authority: the prayers, the recitation and the people of the two Holy Mosques. Plays here in Munib, in YouTube’s player.
-        </Text>
+        </Text>}
 
         {GROUPS.map((g) => {
           const list = STATIONS.filter((s) => s.group === g.id);
