@@ -60,10 +60,11 @@ export default function PrayerTab() {
       <ScrollView contentContainerStyle={{ paddingBottom: barSpace + 20 }} showsVerticalScrollIndicator={false}>
         <SkyHero phase={phase} top={insets.top}>
           <Text style={sky.title}>{prefs.firstName ? `Salaam, ${prefs.firstName}` : 'Prayer'}</Text>
-          <Text style={sky.eyebrow}>{[now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), hijri].filter(Boolean).join('  ·  ')}</Text>
+          {/* At night the painted crescent sits where a one-line date would end, so the two dates go on two lines. */}
+          <Text style={sky.eyebrow}>{[now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), hijri].filter(Boolean).join(phase === 'isha' ? '\n' : '  ·  ')}</Text>
           {day && next ? (
             <Pressable onPress={() => router.push('/prayertimes')} style={{ flex: 1 }} accessibilityRole="button" accessibilityLabel={`Next: ${nextName} at ${hm(next.at)}, in ${until(next.at.getTime() - now.getTime())}`}>
-              <Text style={[sky.line, { marginTop: 26 }]}>Next prayer</Text>
+              <Text style={[sky.line, { marginTop: phase === 'isha' && hijri ? 12 : 26 }]}>Next prayer</Text>
               <Text style={sky.big}>{nextName}</Text>
               <Text style={sky.line}>{hm(next.at)}  ·  in {until(next.at.getTime() - now.getTime())}</Text>
               <View style={{ flex: 1 }} />
@@ -81,7 +82,7 @@ export default function PrayerTab() {
             </Pressable>
           ) : (
             <Pressable onPress={() => router.push('/prayertimes')} style={{ flex: 1 }} accessibilityRole="button">
-              <Text style={[sky.big, { marginTop: 26 }]}>Prayer times</Text>
+              <Text style={[sky.big, { marginTop: phase === 'isha' && hijri ? 12 : 26 }]}>Prayer times</Text>
               <Text style={sky.line}>Today’s times wherever you are, with an alert as each prayer begins.</Text>
               <View style={{ flex: 1 }} />
               <Glass style={styles.setUp}>
