@@ -308,6 +308,7 @@ export default function Feed() {
   useEffect(() => () => void (chromeTimer.current && clearTimeout(chromeTimer.current)), []);
   const acct = useAccount();
   const [reflectFor, setReflectFor] = useState<Verse | null>(null);
+  const [shareVerse, setShareVerse] = useState<Verse | null>(null);
   const [reflectPost, setReflectPost] = useState<Post | null>(null);
   const [postLikes, setPostLikes] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -534,7 +535,7 @@ export default function Feed() {
     };
   }, []);
   const tipsSeen = prefs.tips ?? (prefs.pagesTipSeen ? ['pages'] : []);
-  const tipId: TipId | null = tipOk && !sheet && !resting && focused ? ((TIP_ORDER[mode].find((id) => !tipsSeen.includes(id)) as TipId | undefined) ?? null) : null;
+  const tipId: TipId | null = tipOk && !sheet && !shareVerse && !reflectFor && !reflectPost && !resting && focused ? ((TIP_ORDER[mode].find((id) => !tipsSeen.includes(id)) as TipId | undefined) ?? null) : null;
   /** A tip is done with: closed, tapped, or its control was used (`quiet`: no need for the pause, nothing was showing). */
   const closeTip = (id: TipId, quiet = false) => {
     if (tipsSeen.includes(id)) return;
@@ -725,7 +726,6 @@ export default function Feed() {
     if (on) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
   // Share opens a preview of the ayah as an image (colours, an optional greeting), or as text.
-  const [shareVerse, setShareVerse] = useState<Verse | null>(null);
   const share = (v: Verse) => setShareVerse(v);
   /** Every "read more" opens the Quran tab at that ayah: one reading experience, always swipeable. */
   const openSurah = (s: number, from = 1) => {
