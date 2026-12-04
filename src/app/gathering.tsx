@@ -228,6 +228,8 @@ function Editor({ person, onSave, onCancel, onDelete }: { person: GatherPerson |
       )}
       <Text style={styles.section}>WHO ARE WE MAKING DUA FOR?</Text>
       <TextInput value={name} onChangeText={setName} placeholder="Their name, e.g. Naeem or Dad" placeholderTextColor={N.muted} style={styles.input} maxLength={40} autoCapitalize="words" returnKeyType="done" />
+      {/* Improve-loop proposal 17 (Saj, 4 Dec 2026): a widower wondered whether the screen was meant for a wife. Needs a scholar's check with the rest. */}
+      <Scaled style={styles.small}>For anyone you have lost: a husband or wife, a parent, a child, a friend.</Scaled>
       <View style={styles.chips}>
         {[
           { v: false, l: 'He' },
