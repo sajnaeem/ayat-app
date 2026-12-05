@@ -1,3 +1,4 @@
+import { PARKED } from '@/lib/launch';
 import { MeButton } from '@/components/MeButton';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -73,7 +74,7 @@ export default function TogetherTab() {
         <Section pal={pal} title="Family" />
         <Group pal={pal}>
           <Row pal={pal} icon="people" title="Read together" sub="Finish the whole Quran as a family, a part (juz) each, or in memory of someone" onPress={needs('together', () => router.push('/together'))} onInfo={() => explain('khatm')} />
-          <Row pal={pal} icon="hands" title="A gathering of dua" sub="For someone who has passed away. Munib leads the dua with their name, and everyone says Ameen" onPress={() => router.push('/gathering')} divider />
+          <Row pal={pal} icon="hands" title="A gathering of dua" sub={PARKED.voice ? 'For someone who has passed away. Munib shows each dua with their name for one of you to read, and everyone says Ameen' : 'For someone who has passed away. Munib leads the dua with their name, and everyone says Ameen'} onPress={() => router.push('/gathering')} divider />
         </Group>
 
         <Section pal={pal} title="Community" />

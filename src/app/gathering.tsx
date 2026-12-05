@@ -144,7 +144,9 @@ export default function Gathering() {
       {mode === 'list' && (
         <ScrollView contentContainerStyle={[styles.body2, { paddingBottom: insets.bottom + 30 }]}>
           <Text style={styles.lead}>
-            Put the phone in the middle of the room. Munib recites, reads each dua with their name, and waits while everyone says Ameen.
+            {PARKED.voice
+              ? 'Put the phone in the middle of the room. Munib recites, then shows each dua with their name for one of you to read aloud, and everyone says Ameen.'
+              : 'Put the phone in the middle of the room. Munib recites, reads each dua with their name, and waits while everyone says Ameen.'}
           </Text>
           {g.people.map((p) => (
             <View key={p.id} style={styles.person}>
