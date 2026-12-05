@@ -1,5 +1,6 @@
 import * as Location from 'expo-location';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
+import { PARKED } from '@/lib/launch';
 import { useEffect, useState } from 'react';
 import { ActionSheetIOS, ActivityIndicator, FlatList, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,7 +23,12 @@ function distance(m: number) {
 }
 
 /** Mosques near you, nearest first, with directions and (when the mosque has a website) "Set as my mosque". */
-export default function Nearby() {
+/** Parked for launch (src/lib/launch.ts): opening this screen by its address goes Home instead. */
+export default function NearbyGate() {
+  return PARKED.nearby ? <Redirect href="/" /> : <Nearby />;
+}
+
+function Nearby() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const router = useRouter();

@@ -1,4 +1,5 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
+import { PARKED } from '@/lib/launch';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +13,12 @@ import { fonts, mix, Palette, usePalette } from '@/lib/theme';
 const LIVE_RED = '#E5484D';
 
 /** Live TV from Makkah and Madinah, and 24/7 Quran radio that keeps playing while you use the app. */
-export default function Live() {
+/** Parked for launch (src/lib/launch.ts): opening this screen by its address goes Home instead. */
+export default function LiveGate() {
+  return PARKED.live ? <Redirect href="/" /> : <Live />;
+}
+
+function Live() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const router = useRouter();

@@ -1,5 +1,6 @@
 import { requireOptionalNativeModule } from 'expo-modules-core';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { PARKED } from '@/lib/launch';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect } from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -21,7 +22,12 @@ const hasWebView = Platform.OS === 'web' || !!requireOptionalNativeModule('ExpoD
 // Loaded lazily so a build without the native view never touches it.
 const WebView: any = hasWebView ? require('@expo/dom-webview').WebView : null;
 
-export default function Watch() {
+/** Parked for launch (src/lib/launch.ts): opening this screen by its address goes Home instead. */
+export default function WatchGate() {
+  return PARKED.live ? <Redirect href="/" /> : <Watch />;
+}
+
+function Watch() {
   const { c } = useLocalSearchParams<{ c: string }>();
   const ch = TV.find((t) => t.id === c) ?? TV[0];
   const router = useRouter();
