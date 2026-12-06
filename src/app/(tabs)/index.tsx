@@ -527,6 +527,8 @@ export default function Feed() {
   const [focused, setFocused] = useState(true);
   // One-time tips: the first not yet seen for this tab, once the feed has been quiet for a moment.
   const [tipOk, setTipOk] = useState(false);
+  /** One of a card's own sheets (word meaning, Tafsir, Ask about this ayah) is open. */
+  const [cardSheet, setCardSheet] = useState(false);
   const tipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     tipTimer.current = setTimeout(() => setTipOk(true), TIP_FIRST_MS);
@@ -535,7 +537,7 @@ export default function Feed() {
     };
   }, []);
   const tipsSeen = prefs.tips ?? (prefs.pagesTipSeen ? ['pages'] : []);
-  const tipId: TipId | null = tipOk && !sheet && !shareVerse && !reflectFor && !reflectPost && !resting && focused ? ((TIP_ORDER[mode].find((id) => !tipsSeen.includes(id)) as TipId | undefined) ?? null) : null;
+  const tipId: TipId | null = tipOk && !sheet && !cardSheet && !shareVerse && !reflectFor && !reflectPost && !resting && focused ? ((TIP_ORDER[mode].find((id) => !tipsSeen.includes(id)) as TipId | undefined) ?? null) : null;
   /** A tip is done with: closed, tapped, or its control was used (`quiet`: no need for the pause, nothing was showing). */
   const closeTip = (id: TipId, quiet = false) => {
     if (tipsSeen.includes(id)) return;
@@ -974,6 +976,7 @@ export default function Feed() {
                 onListen={() => togglePlay(item, reps)}
                 onSingleTap={() => togglePlay(item, reps)}
                 onShare={() => share(item.v)}
+                onSheet={setCardSheet}
                 onKeepReading={item.ord ? null : () => openSurah(item.v.s, item.v.a)}
                 onContext={() => {
                   setContextVerse(item.v);

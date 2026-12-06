@@ -58,6 +58,8 @@ type Props = {
   onSupport: () => void;
   /** Tapping the surah name opens "Go to" (any surah, juz or page). */
   onRef?: () => void;
+  /** Tells the feed when one of the card's own sheets (word meaning, Tafsir, Ask) is open, so one-time tips wait. */
+  onSheet?: (open: boolean) => void;
 };
 
 const EASE = Easing.bezier(0.2, 0.7, 0.2, 1);
@@ -140,6 +142,13 @@ export const VerseCard = memo(function VerseCard(props: Props) {
   const [wordPick, setWordPick] = useState<WordPick>(null);
   const [tafsirOpen, setTafsirOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
+  const sheetUp = !!wordPick || tafsirOpen || askOpen;
+  const { onSheet } = props;
+  useEffect(() => {
+    if (!sheetUp || !onSheet) return;
+    onSheet(true);
+    return () => onSheet(false);
+  }, [sheetUp, onSheet]);
   // The big play sign shows briefly when the reader pauses on this card, then fades so it never sits over the ayah.
   // (The Listen button on the side keeps showing the paused state.)
   const [pauseFlash, setPauseFlash] = useState(false);
