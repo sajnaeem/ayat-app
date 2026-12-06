@@ -102,6 +102,10 @@ export default function Downloads() {
       <View style={[styles.root, { backgroundColor: pal.bg, padding: 24, paddingTop: insets.top + 40, gap: 12 }]}>
         <Text style={[styles.title, { color: pal.text }]}>Listen offline</Text>
         <Text style={[styles.lead, { color: pal.muted }]}>Downloads work in the Munib app on your phone.</Text>
+        {/* Reached only by its address on the web, so it needs its own way out. */}
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : showFeed(router))} accessibilityRole="button" hitSlop={10} style={{ alignSelf: 'flex-start', paddingVertical: 8 }}>
+          <Text style={[styles.lead, { color: pal.accent, textDecorationLine: 'underline' }]}>Back to reading</Text>
+        </Pressable>
       </View>
     );
   }
