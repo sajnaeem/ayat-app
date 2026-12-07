@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { NIGHT, STORIES } from '@/data/bedtime';
 import { FREE_STORIES, usePlus } from '@/lib/plus';
 import { fonts } from '@/lib/theme';
@@ -25,7 +26,7 @@ export default function Stories() {
                 <Icon name="close" size={18} color={NIGHT.text} />
               </Pressable>
             </View>
-            <Text style={[styles.lead, { color: NIGHT.muted }]}>True stories from the Quran and the hadith, for children to fall asleep to. Read them aloud together, or press play.</Text>
+            <Scaled style={[styles.lead, { color: NIGHT.muted }]}>True stories from the Quran and the hadith, for children to fall asleep to. Read them aloud together, or press play.</Scaled>
           </View>
         }
         renderItem={({ item, index }) => (
@@ -40,16 +41,16 @@ export default function Stories() {
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={[styles.about, { color: NIGHT.accent }]}>{item.about.toUpperCase()}</Text>
-              <Text style={[styles.name, { color: NIGHT.text }]}>{item.title}</Text>
-              <Text style={[styles.meta, { color: NIGHT.muted }]}>About {item.minutes} min{index >= FREE_STORIES && !plus.unlocked ? '  ·  Munib Plus' : ''}</Text>
+              <Scaled style={[styles.name, { color: NIGHT.text }]}>{item.title}</Scaled>
+              <Scaled style={[styles.meta, { color: NIGHT.muted }]}>About {item.minutes} min{index >= FREE_STORIES && !plus.unlocked ? '  ·  Munib Plus' : ''}</Scaled>
             </View>
             <Icon name="chevron" size={16} color={NIGHT.muted} />
           </Pressable>
         )}
         ListFooterComponent={
-          <Text style={[styles.meta, { color: NIGHT.muted, marginTop: 10, lineHeight: 18 }]}>
+          <Scaled style={[styles.meta, { color: NIGHT.muted, marginTop: 10, lineHeight: 18 }]}>
             Every story keeps to what the Quran and authentic hadith say, with the source at the end. Narrated by an AI voice. They’re being checked by a scholar.
-          </Text>
+          </Scaled>
         }
       />
     </View>
