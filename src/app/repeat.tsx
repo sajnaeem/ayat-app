@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { Sheet } from '@/components/Sheet';
 import { RECITERS, type ReciterId } from '@/lib/audio';
 import { fold } from '@/lib/fold';
@@ -62,9 +63,9 @@ export default function Repeat() {
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
-        <Text style={[styles.lead, { color: pal.muted }]}>
+        <Scaled style={[styles.lead, { color: pal.muted }]}>
           Choose a surah or a passage and Munib recites it again and again, for a room, a journey or a quiet day. It keeps playing while you use Munib and when your phone is locked.
-        </Text>
+        </Scaled>
 
         {loop.passage && <Now pal={pal} />}
 
@@ -90,7 +91,7 @@ export default function Repeat() {
           {found.map((x, i) => (
             <Row key={x.s} pal={pal} title={`${x.s}. ${x.name}`} sub={`${x.meaning} · ${x.n} ayat`} divider={i > 0} onPress={() => setPick(whole(x.s))} />
           ))}
-          {!found.length && <Text style={[styles.lead, { color: pal.muted, padding: 14 }]}>No surah matches that.</Text>}
+          {!found.length && <Scaled style={[styles.lead, { color: pal.muted, padding: 14 }]}>No surah matches that.</Scaled>}
         </View>
       </ScrollView>
 
@@ -201,7 +202,7 @@ function Setup({ pal, passage, reciter, onClose, onStart }: { pal: Palette; pass
         {suggestDownload && (
           <Pressable onPress={() => { onClose(); router.push('/downloads'); }} style={[styles.tip, { backgroundColor: mix(pal.surface, pal.accent, 0.1) }]} accessibilityRole="button">
             <Icon name="download" size={17} color={pal.accent} />
-            <Text style={[styles.tipText, { color: pal.text }]}>Playing a long surah for hours uses mobile data. Download it first in Offline and it plays from your phone.</Text>
+            <Scaled style={[styles.tipText, { color: pal.text }]}>Playing a long surah for hours uses mobile data. Download it first in Offline and it plays from your phone.</Scaled>
             <Icon name="chevron" size={14} color={pal.accent} />
           </Pressable>
         )}
@@ -229,8 +230,8 @@ function Row({ pal, title, sub, divider, onPress }: { pal: Palette; title: strin
         <Icon name="repost" size={16} color={pal.accent} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={[styles.rowTitle, { color: pal.text }]}>{title}</Text>
-        <Text style={[styles.rowSub, { color: pal.muted }]}>{sub}</Text>
+        <Scaled style={[styles.rowTitle, { color: pal.text }]}>{title}</Scaled>
+        <Scaled style={[styles.rowSub, { color: pal.muted }]}>{sub}</Scaled>
       </View>
       <Icon name="chevron" size={15} color={pal.muted} />
     </Pressable>
