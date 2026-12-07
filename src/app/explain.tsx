@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useExplain } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { EXPLAINERS } from '@/data/explainers';
 import { fonts, usePalette } from '@/lib/theme';
 
@@ -24,12 +25,12 @@ export default function ExplainList() {
         data={EXPLAINERS}
         keyExtractor={(e) => e.id}
         contentContainerStyle={{ padding: 16, gap: 8, paddingBottom: insets.bottom + 30 }}
-        ListHeaderComponent={<Text style={[styles.lead, { color: pal.muted }]}>New to Islam, or just not sure what something means? Each one explains what it is, why Muslims do it and how to start.</Text>}
+        ListHeaderComponent={<Scaled style={[styles.lead, { color: pal.muted }]}>New to Islam, or just not sure what something means? Each one explains what it is, why Muslims do it and how to start.</Scaled>}
         renderItem={({ item: e }) => (
           <Pressable onPress={() => open(e.id)} style={({ pressed }) => [styles.row, { backgroundColor: pal.surface, opacity: pressed ? 0.7 : 1 }]} accessibilityRole="button">
             <View style={{ flex: 1, gap: 3 }}>
-              <Text style={[styles.word, { color: pal.text }]}>{e.word}</Text>
-              <Text style={[styles.short, { color: pal.muted }]}>{e.short}</Text>
+              <Scaled style={[styles.word, { color: pal.text }]}>{e.word}</Scaled>
+              <Scaled style={[styles.short, { color: pal.muted }]}>{e.short}</Scaled>
             </View>
             {!!e.ar && <Text style={[styles.ar, { color: pal.accent }]}>{e.ar}</Text>}
           </Pressable>
