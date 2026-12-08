@@ -359,7 +359,12 @@ function Highlight({ pal, text, q, lines }: { pal: Palette; text: string; q: str
         {text}
       </Text>
     );
-  const start = Math.max(0, i - 60);
+  // Begin on a whole word, never in the middle of one ("…orah and followed up").
+  let start = Math.max(0, i - 60);
+  if (start > 0) {
+    const sp = text.indexOf(' ', start);
+    start = sp >= 0 && sp < i ? sp + 1 : i;
+  }
   return (
     <Text style={[styles.body, { color: pal.text }]} numberOfLines={lines}>
       {start > 0 ? '…' : ''}
