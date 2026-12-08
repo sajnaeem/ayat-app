@@ -1,7 +1,7 @@
 import type React from 'react';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExplainIntro } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
@@ -62,7 +62,7 @@ export default function FindDua() {
             placeholderTextColor={pal.muted}
             multiline
             maxLength={300}
-            style={[styles.input, { color: pal.text }]}
+            style={[styles.input, { color: pal.text }, webNoRing]}
             accessibilityLabel="What’s going on"
           />
           <Pressable onPress={go} disabled={q.trim().length < 3 || busy} style={[styles.btn, { backgroundColor: pal.text, opacity: q.trim().length < 3 ? 0.4 : 1 }]} accessibilityRole="button">
@@ -142,6 +142,9 @@ function DuaCard({ d, src, pal, scale, showTl }: { d: Dua; src: string; pal: Pal
     </View>
   );
 }
+
+// On the web the browser draws its own square box round a focused input, inside Munib's rounded field.
+const webNoRing = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
