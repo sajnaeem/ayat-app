@@ -5,6 +5,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Share, Sty
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExplainIntro } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import type { Dua } from '@/data/duas';
 import { useAccount } from '@/lib/account';
 import { DuaResult, findDuas, picksFor, QUICK } from '@/lib/duas';
@@ -53,7 +54,7 @@ export default function FindDua() {
 
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}>
         <ExplainIntro id="dua" pal={pal} />
-        <Text style={[styles.lead, { color: pal.muted }]}>Tell us what’s going on, in your own words. Munib finds duas for it from Hisn al-Muslim and the Quran.</Text>
+        <Scaled style={[styles.lead, { color: pal.muted }]}>Tell us what’s going on, in your own words. Munib finds duas for it from Hisn al-Muslim and the Quran.</Scaled>
         <View style={[styles.box, { backgroundColor: pal.surface, borderColor: pal.line }]}>
           <TextInput
             value={q}
@@ -69,14 +70,14 @@ export default function FindDua() {
             {busy ? <ActivityIndicator color={pal.bg} /> : <Text style={[styles.btnText, { color: pal.bg }]}>Find duas</Text>}
           </Pressable>
         </View>
-        {acct.status !== 'signedIn' && <Text style={[styles.small, { color: pal.muted }]}>Without an account, Munib matches your words to the duas. With a free account, it understands what you write.</Text>}
+        {acct.status !== 'signedIn' && <Scaled style={[styles.small, { color: pal.muted }]}>Without an account, Munib matches your words to the duas. With a free account, it understands what you write.</Scaled>}
 
         {res && (
           <View style={{ gap: 14, marginTop: 6 }}>
             {res.crisis && (
               <View style={[styles.crisis, { borderColor: '#B4432F', backgroundColor: mix(pal.surface, '#B4432F', 0.06) }]}>
                 <Text style={[styles.crisisTitle, { color: pal.text }]}>You don’t have to carry this alone</Text>
-                <Text style={[styles.small, { color: pal.text }]}>Please talk to someone you trust. In the UK you can call Samaritans free, any time, on 116 123. If you’re in danger, call 999.</Text>
+                <Scaled style={[styles.small, { color: pal.text }]}>Please talk to someone you trust. In the UK you can call Samaritans free, any time, on 116 123. If you’re in danger, call 999.</Scaled>
                 <Pressable onPress={() => Linking.openURL('tel:116123')} style={[styles.smallBtn, { backgroundColor: '#B4432F' }]}>
                   <Text style={[styles.smallBtnText, { color: '#fff' }]}>Call Samaritans</Text>
                 </Pressable>
@@ -84,22 +85,22 @@ export default function FindDua() {
             )}
             {!!res.message && <Text style={[styles.message, { color: pal.text }]}>{res.message}</Text>}
             <Pressable onPress={() => setShowTl((x) => !x)} style={{ alignSelf: 'flex-start' }} hitSlop={6}>
-              <Text style={[styles.small, { color: pal.accent, fontFamily: fonts.uiBold }]}>{showTl ? 'Hide' : 'Show'} transliteration</Text>
+              <Scaled style={[styles.small, { color: pal.accent, fontFamily: fonts.uiBold }]}>{showTl ? 'Hide' : 'Show'} transliteration</Scaled>
             </Pressable>
             {res.picks.map((p) => (
               <View key={p.topic.id} style={{ gap: 10 }}>
                 <View style={{ gap: 2 }}>
-                  <Text style={[styles.topic, { color: pal.text }]}>{p.topic.title}</Text>
-                  {!!p.why && <Text style={[styles.why, { color: pal.muted }]}>{p.why}</Text>}
+                  <Scaled style={[styles.topic, { color: pal.text }]}>{p.topic.title}</Scaled>
+                  {!!p.why && <Scaled style={[styles.why, { color: pal.muted }]}>{p.why}</Scaled>}
                 </View>
                 {p.topic.duas.map((d) => (
                   <DuaCard key={d.id} d={d} src={p.topic.src} pal={pal} scale={scale} showTl={showTl} />
                 ))}
               </View>
             ))}
-            <Text style={[styles.small, { color: pal.muted }]}>
+            <Scaled style={[styles.small, { color: pal.muted }]}>
               {res.by === 'ai' ? 'Chosen by Munib’s AI from this collection only: it never writes duas. ' : ''}What you type isn’t saved. If you’re unsure about a dua, ask your local imam.
-            </Text>
+            </Scaled>
           </View>
         )}
 
@@ -111,9 +112,9 @@ export default function FindDua() {
             </Pressable>
           ))}
         </View>
-        <Text style={[styles.small, { color: pal.muted, marginTop: 8 }]}>
+        <Scaled style={[styles.small, { color: pal.muted, marginTop: 8 }]}>
           Duas from Hisn al-Muslim (Fortress of the Muslim) by Saʿid al-Qahtani, which gives the hadith source for each, and from the Quran. Translations and transliterations are as published; they’re being checked by a scholar.
-        </Text>
+        </Scaled>
       </ScrollView>
     </View>
   );
@@ -126,10 +127,10 @@ function DuaCard({ d, src, pal, scale, showTl }: { d: Dua; src: string; pal: Pal
       {showTl && !!d.tl && <Text style={[styles.tl, { color: pal.accent, fontSize: 14 * scale, lineHeight: 14 * scale * 1.5 }]}>{d.tl}</Text>}
       <Text style={[styles.en, { color: pal.text, fontSize: 16 * scale, lineHeight: 16 * scale * 1.5 }]}>{d.en}</Text>
       <View style={styles.cardFoot}>
-        <Text style={[styles.small, { color: pal.muted, flex: 1 }]}>
+        <Scaled style={[styles.small, { color: pal.muted, flex: 1 }]}>
           {src}
           {d.n > 1 ? ` · say it ${d.n} times` : ''}
-        </Text>
+        </Scaled>
         <Pressable
           onPress={() => Share.share({ message: `${d.ar}\n\n${d.tl ? `${d.tl}\n\n` : ''}${d.en}\n\n${src}` }).catch(() => {})}
           hitSlop={8}
