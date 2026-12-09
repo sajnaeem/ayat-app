@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExplainIntro, useExplain } from '@/components/Explain';
 import { FigureSwitch } from '@/components/FigureSwitch';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { Group, Row, Section } from '@/components/List';
 import { BEFORE, LEARN_ORDER, PRAYERS, STEPS, WUDU, WUDU_END } from '@/data/salah';
 import { poseArt } from '@/lib/art';
@@ -36,7 +37,7 @@ export default function LearnToPray() {
           </View>
           <Text style={[styles.eyebrow, { color: hp.muted }]}>SALAH, STEP BY STEP</Text>
           <Text style={[styles.heroTitle, { color: hp.text }]}>From the first Allahu akbar to the last salam</Text>
-          <Text style={[styles.heroBody, { color: hp.muted }]}>Each position with a picture, what to do, and the words to say in Arabic, transliteration and English. Then pray along, one step at a time.</Text>
+          <Scaled style={[styles.heroBody, { color: hp.muted }]}>Each position with a picture, what to do, and the words to say in Arabic, transliteration and English. Then pray along, one step at a time.</Scaled>
           <Pressable onPress={() => router.push({ pathname: '/pray/[mode]', params: { mode: 'learn' } })} style={({ pressed }) => [styles.cta, { backgroundColor: hp.text, opacity: pressed ? 0.85 : 1 }]} accessibilityRole="button">
             <Text style={[styles.ctaText, { color: hero }]}>Start learning</Text>
           </Pressable>
@@ -53,15 +54,15 @@ export default function LearnToPray() {
                 <Text style={[styles.countN, { color: pal.accent }]}>{p.rakahs}</Text>
               </View>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[styles.rowTitle, { color: pal.text }]}>{p.name}</Text>
-                <Text style={[styles.small, { color: pal.muted }]}>{p.aloud} · {p.rakahs} rakʿahs</Text>
+                <Scaled style={[styles.rowTitle, { color: pal.text }]}>{p.name}</Scaled>
+                <Scaled style={[styles.small, { color: pal.muted }]}>{p.aloud} · {p.rakahs} rakʿahs</Scaled>
               </View>
               <Text style={[styles.ar, { color: pal.text }]}>{p.ar}</Text>
               <Icon name="chevron" size={16} color={pal.muted} />
             </Pressable>
           ))}
         </Group>
-        <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>These are the obligatory (fard) rakʿahs. Many Muslims pray extra sunnah rakʿahs around them too; start with these, and add more as you grow.</Text>
+        <Scaled style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>These are the obligatory (fard) rakʿahs. Many Muslims pray extra sunnah rakʿahs around them too; start with these, and add more as you grow.</Scaled>
 
         <Section pal={pal} title="Every step" note="Tap any step to learn it." />
         <Group pal={pal}>
@@ -74,7 +75,7 @@ export default function LearnToPray() {
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={[styles.tag, { color: pal.accent }]}>{i + 1} · {s.name.toUpperCase()}</Text>
-                  <Text style={[styles.rowTitle, { color: pal.text }]}>{s.title}</Text>
+                  <Scaled style={[styles.rowTitle, { color: pal.text }]}>{s.title}</Scaled>
                 </View>
                 <Icon name="chevron" size={16} color={pal.muted} />
               </Pressable>
@@ -86,8 +87,8 @@ export default function LearnToPray() {
         <Group pal={pal}>
           {BEFORE.map((b, i) => (
             <View key={b.title} style={[styles.note, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: pal.line }]}>
-              <Text style={[styles.rowTitle, { color: pal.text }]}>{b.title}</Text>
-              <Text style={[styles.body, { color: pal.muted }]}>{b.how}</Text>
+              <Scaled style={[styles.rowTitle, { color: pal.text }]}>{b.title}</Scaled>
+              <Scaled style={[styles.body, { color: pal.muted }]}>{b.how}</Scaled>
             </View>
           ))}
         </Group>
@@ -106,26 +107,26 @@ export default function LearnToPray() {
                 <Text style={[styles.numText, { color: pal.accent }]}>{i + 1}</Text>
               </View>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[styles.rowTitle, { color: pal.text }]}>
+                <Scaled style={[styles.rowTitle, { color: pal.text }]}>
                   {w.title}
                   {w.times ? <Text style={{ color: pal.accent }}>{`  ×${w.times}`}</Text> : null}
-                </Text>
-                <Text style={[styles.body, { color: pal.muted }]}>{w.how}</Text>
+                </Scaled>
+                <Scaled style={[styles.body, { color: pal.muted }]}>{w.how}</Scaled>
               </View>
             </View>
           ))}
           <View style={[styles.note, { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: pal.line, gap: 6 }]}>
             <Text style={[styles.arBig, { color: pal.text }]}>{WUDU_END.ar}</Text>
-            <Text style={[styles.tl, { color: pal.text }]}>{WUDU_END.tl}</Text>
-            <Text style={[styles.body, { color: pal.muted }]}>{WUDU_END.en}</Text>
-            <Text style={[styles.src, { color: pal.muted }]}>{WUDU_END.src}</Text>
+            <Scaled style={[styles.tl, { color: pal.text }]}>{WUDU_END.tl}</Scaled>
+            <Scaled style={[styles.body, { color: pal.muted }]}>{WUDU_END.en}</Scaled>
+            <Scaled style={[styles.src, { color: pal.muted }]}>{WUDU_END.src}</Scaled>
           </View>
         </Group>
-        <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>Wudu is broken by using the toilet, passing wind and deep sleep; the schools differ on some other things. When wudu is broken, make it again before your next prayer. Ask your local imam about anything you’re unsure of.</Text>
+        <Scaled style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>Wudu is broken by using the toilet, passing wind and deep sleep; the schools differ on some other things. When wudu is broken, make it again before your next prayer. Ask your local imam about anything you’re unsure of.</Scaled>
 
-        <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 4, marginTop: 8 }]}>
+        <Scaled style={[styles.small, { color: pal.muted, paddingHorizontal: 4, marginTop: 8 }]}>
           This guide shows the way the prayer is commonly done. Muslims pray in a few slightly different ways, all followed by sincere scholars; where it matters, we say so. Your local mosque will be glad to show you. Being checked by scholars. Prayer words from Hisn al-Muslim, recited by Hamad Al-Durayhim; Quran recited by Mahmoud Khalil al-Husary.
-        </Text>
+        </Scaled>
       </ScrollView>
       {sheet}
     </View>
