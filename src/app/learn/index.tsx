@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExplainIntro } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { LEARN } from '@/data/learn';
 import { isLearned, learnedAyat, learnedCount, nextToLearn } from '@/lib/learn';
 import { useProgress } from '@/lib/progress';
@@ -35,13 +36,13 @@ export default function LearnList() {
             <ExplainIntro id="surahs" pal={pal} />
             <View style={[styles.card, { backgroundColor: pal.surface }]}>
               <Text style={[styles.eyebrow, { color: pal.accent }]}>{count ? `${count} OF ${LEARN.length} LEARNED` : 'START HERE'}</Text>
-              <Text style={[styles.body, { color: pal.text }]}>
+              <Scaled style={[styles.body, { color: pal.text }]}>
                 In the first two rakʿahs of each prayer, after al-Fatihah, you can recite any surah you know. These are the shortest, easiest first. Learn one ayah at a time: listen, repeat, then test yourself.
-              </Text>
+              </Scaled>
             </View>
-            <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>
+            <Scaled style={[styles.small, { color: pal.muted, paddingHorizontal: 4 }]}>
               Many teachers suggest reciting them in the order they come in the Quran: the surah with the higher number in the second rakʿah. If you’re unsure, ask your local imam.
-            </Text>
+            </Scaled>
           </View>
         }
         renderItem={({ item: l, index }) => {
@@ -60,24 +61,24 @@ export default function LearnList() {
               </View>
               <View style={{ flex: 1, gap: 3 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
-                  <Text style={[styles.name, { color: pal.text }]}>{l.name}</Text>
+                  <Scaled style={[styles.name, { color: pal.text }]}>{l.name}</Scaled>
                   {up && <Text style={[styles.tag, { color: pal.accent }]}>{part ? 'KEEP GOING' : 'NEXT UP'}</Text>}
                 </View>
-                <Text style={[styles.small, { color: pal.muted }]}>
+                <Scaled style={[styles.small, { color: pal.muted }]}>
                   {l.meaning} · {l.ayat.length} ayat · {l.words} words{part && !done ? ` · ${part} of ${l.ayat.length} learned` : ''}
-                </Text>
-                <Text style={[styles.small, { color: pal.text }]}>
+                </Scaled>
+                <Scaled style={[styles.small, { color: pal.text }]}>
                   {l.note}
-                </Text>
+                </Scaled>
               </View>
               <Text style={[styles.ar, { color: pal.text }]}>{SURAHS[l.s - 1][1]}</Text>
             </Pressable>
           );
         }}
         ListFooterComponent={
-          <Text style={[styles.small, { color: pal.muted, marginTop: 6, paddingHorizontal: 4 }]}>
+          <Scaled style={[styles.small, { color: pal.muted, marginTop: 6, paddingHorizontal: 4 }]}>
             Recitation by Mahmoud Khalil al-Husary, slow and clear. Transliterations are a guide only: listen closely, and learn with a teacher when you can. Being checked by a Quran teacher.
-          </Text>
+          </Scaled>
         }
       />
     </View>
