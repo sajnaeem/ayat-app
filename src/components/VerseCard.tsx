@@ -292,6 +292,8 @@ export const VerseCard = memo(function VerseCard(props: Props) {
         }}
       >
         <Pressable onPress={onBodyPress} style={styles.stage} accessible={false}>
+          {/* The surah button sits above the side buttons, so it may run into their column: long names ("At-Taghabun · The Mutual Disillusion") were cut short on small phones. */}
+          <View style={props.onRef ? styles.refRoom : undefined}>
           <Pressable onPress={props.onRef} disabled={!props.onRef} hitSlop={8} style={{ alignSelf: 'flex-start', maxWidth: '100%' }} accessibilityRole={props.onRef ? 'button' : undefined} accessibilityLabel={props.onRef ? `${v.name} ${v.k}. Go to another surah, juz or page` : undefined}>
           {/* With somewhere to go, the surah name is drawn as a button (Saj, 15 Nov 2026: "more obvious that they can change the surah"). */}
           <Reveal p={p} start={0} style={[styles.ref, props.onRef && styles.refBtn, props.onRef && { borderColor: mix(tone.bg, tone.accent, 0.35), backgroundColor: mix(tone.bg, pal.dark ? '#FFFFFF' : '#FFFFFF', pal.dark ? 0.06 : 0.6) }]}>
@@ -312,6 +314,7 @@ export const VerseCard = memo(function VerseCard(props: Props) {
             )}
           </Reveal>
           </Pressable>
+          </View>
           {moodHit && (
             <Reveal p={p} start={60}>
               <Text style={[styles.because, { color: tone.accent }]}>
@@ -475,11 +478,13 @@ const learnTl = (s: number, a: number): string | undefined => learnSurah(s)?.aya
 const styles = StyleSheet.create({
   pausedWrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', zIndex: 5 },
   pausedDot: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', paddingLeft: 4, opacity: 0.75 },
-  card: { width: '100%', paddingLeft: 20, paddingRight: 78 },
+  // The room for the side buttons (78) is inside the scroll area (scrollInner), so the surah button can run into it without being clipped.
+  card: { width: '100%', paddingLeft: 20 },
   scroll: { flex: 1 },
-  scrollInner: { flexGrow: 1, justifyContent: 'center' },
+  scrollInner: { flexGrow: 1, justifyContent: 'center', paddingRight: 78 },
   stage: { gap: 22 },
   ref: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  refRoom: { marginRight: -58 },
   refBtn: { borderWidth: 1, borderRadius: 12, paddingLeft: 5, paddingRight: 6, paddingVertical: 5 },
   refGo: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginLeft: -2 },
   keyChip: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
