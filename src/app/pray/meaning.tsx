@@ -1,3 +1,4 @@
+import { Scaled } from '@/components/Scaled';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,10 +21,10 @@ export default function PrayerMeanings() {
 
   const line = (w: Words, key: string) => (
     <View key={key} style={[styles.words, { borderColor: pal.line }]}>
-      <Text style={[styles.ar, { color: pal.text }]} accessibilityLanguage="ar">{w.ar}</Text>
-      <Text style={[styles.tl, { color: pal.accent }]}>{w.tl}</Text>
-      <Text style={[styles.en, { color: pal.text }]}>{w.en}</Text>
-      <Text style={[styles.src, { color: pal.muted }]}>{w.times && w.times > 1 ? `Said ${w.times} times  ·  ` : ''}{w.src}</Text>
+      <Scaled style={[styles.ar, { color: pal.text }]} accessibilityLanguage="ar">{w.ar}</Scaled>
+      <Scaled style={[styles.tl, { color: pal.accent }]}>{w.tl}</Scaled>
+      <Scaled style={[styles.en, { color: pal.text }]}>{w.en}</Scaled>
+      <Scaled style={[styles.src, { color: pal.muted }]}>{w.times && w.times > 1 ? `Said ${w.times} times  ·  ` : ''}{w.src}</Scaled>
     </View>
   );
 
@@ -38,23 +39,23 @@ export default function PrayerMeanings() {
         <Text style={[styles.title, { color: pal.text }]}>What am I saying?</Text>
       </View>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: insets.bottom + 40 }}>
-        <Text style={[styles.intro, { color: pal.muted }]}>
+        <Scaled style={[styles.intro, { color: pal.muted }]}>
           It is easier to keep your mind on the prayer when you know what the words mean. Here is every phrase from Learn to pray with its meaning, in the order you say it. Read through once, slowly, before your next prayer.
-        </Text>
+        </Scaled>
         {steps.map((st, i) => (
           <View key={st.id} style={[styles.card, { backgroundColor: pal.surface, borderColor: pal.line }]}>
             <Text style={[styles.eyebrow, { color: pal.accent }]}>{`${i + 1}  ·  ${st.name.toUpperCase()}`}</Text>
-            <Text style={[styles.step, { color: pal.text }]}>{st.title}</Text>
+            <Scaled style={[styles.step, { color: pal.text }]}>{st.title}</Scaled>
             {st.recite === 'fatihah' && fatihah?.ayat.map((a, j) => line({ ar: a.ar, tl: a.tl, en: a.en, src: `Al-Fatihah, ayah ${j + 1}  ·  Saheeh International` }, `f${j}`))}
             {st.say?.map((w, j) => line(w, `${st.id}${j}`))}
             <Pressable onPress={() => router.push({ pathname: '/pray/[mode]', params: { mode: 'learn', at: st.id } })} accessibilityRole="link" hitSlop={6}>
-              <Text style={[styles.link, { color: pal.accent }]}>See this step with its picture</Text>
+              <Scaled style={[styles.link, { color: pal.accent }]}>See this step with its picture</Scaled>
             </Pressable>
           </View>
         ))}
-        <Text style={[styles.note, { color: pal.muted }]}>
+        <Scaled style={[styles.note, { color: pal.muted }]}>
           After al-Fatihah you recite any other part of the Quran you know; Surahs for your prayer gives the meaning of each short surah. Some of these words are said a little differently from mosque to mosque: your local imam is the best person to ask.
-        </Text>
+        </Scaled>
       </ScrollView>
     </View>
   );
