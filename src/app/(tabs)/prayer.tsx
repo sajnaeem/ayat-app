@@ -1,7 +1,7 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { Today } from '@/components/Today';
@@ -53,6 +53,10 @@ export default function PrayerTab() {
   const today = new Date().toISOString().slice(0, 10);
   const phase = skyPhase(now, day ? day.times : null);
   const hijri = hijriToday(now);
+  // At night the painted crescent sits about two thirds of the way across, so a long greeting is set a little smaller to end before it.
+  const width = Math.min(useWindowDimensions().width, 430);
+  const greeting = prefs.firstName ? `Salaam, ${prefs.firstName}` : 'Prayer';
+  const titleSize = phase === 'isha' ? Math.max(21, Math.min(36, Math.floor((width * 0.677 - 46) / (greeting.length * 0.515)))) : 36;
   const nextName = next ? (next.id === 'dhuhr' && next.at.getDay() === 5 ? 'Jumuʿah' : next.name) : '';
   const tasbeehToday = prefs.tasbeeh.day === today ? prefs.tasbeeh.today : 0;
 
@@ -60,7 +64,7 @@ export default function PrayerTab() {
     <View style={[styles.root, { backgroundColor: pal.bg }]}>
       <ScrollView contentContainerStyle={{ paddingBottom: barSpace + 20 }} showsVerticalScrollIndicator={false}>
         <SkyHero phase={phase} top={insets.top}>
-          <Text style={sky.title}>{prefs.firstName ? `Salaam, ${prefs.firstName}` : 'Prayer'}</Text>
+          <Text style={[sky.title, titleSize < 36 && { fontSize: titleSize, lineHeight: 44 }]}>{greeting}</Text>
           {/* At night the painted crescent sits where a one-line date would end, so the two dates go on two lines. */}
           <Text style={sky.eyebrow}>{[now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), hijri].filter(Boolean).join(phase === 'isha' ? '\n' : '  ·  ')}</Text>
           {day && next ? (
