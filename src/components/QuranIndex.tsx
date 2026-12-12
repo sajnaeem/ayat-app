@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "./Icon";
+import { Scaled } from "./Scaled";
 import { juzOf, juzStart, PAGES, pageOf, pageStart } from "@/data/mushaf";
 import { surahDone, useProgress } from "@/lib/progress";
 import { jumpToPage, showFeed } from "@/lib/nav";
@@ -352,10 +353,10 @@ export function QuranIndex({ toPages = false, title = "Go to", close = false, ex
                   )}
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[styles.name, { color: pal.text }]}>
+                  <Scaled style={[styles.name, { color: pal.text }]}>
                     {item.name}
-                  </Text>
-                  <Text
+                  </Scaled>
+                  <Scaled
                     style={[
                       styles.meta,
                       { color: now ? pal.accent : pal.muted },
@@ -365,7 +366,7 @@ export function QuranIndex({ toPages = false, title = "Go to", close = false, ex
                     {item.meaning} · {item.count} ayat ·{" "}
                     {revealedIn(item.s) === "Makkah" ? "Makkan" : "Madinan"}
                     {done && !now ? " · read ✓" : ""}
-                  </Text>
+                  </Scaled>
                 </View>
                 <Text style={[styles.ar, { color: pal.text }]}>{item.ar}</Text>
               </Pressable>
@@ -414,10 +415,10 @@ export function QuranIndex({ toPages = false, title = "Go to", close = false, ex
                   </Text>
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[styles.name, { color: pal.text }]}>
+                  <Scaled style={[styles.name, { color: pal.text }]}>
                     Juz {j}
-                  </Text>
-                  <Text
+                  </Scaled>
+                  <Scaled
                     style={[
                       styles.meta,
                       { color: now ? pal.accent : pal.muted },
@@ -425,7 +426,7 @@ export function QuranIndex({ toPages = false, title = "Go to", close = false, ex
                   >
                     {now ? "You’re here · " : ""}Starts at {label(s, a)} · page{" "}
                     {pageOf(s, a)}
-                  </Text>
+                  </Scaled>
                 </View>
                 <Text style={[styles.ar, { color: pal.muted, fontSize: 18 }]}>
                   {arabicNumber(j)}
