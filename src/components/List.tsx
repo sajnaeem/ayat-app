@@ -58,13 +58,13 @@ function PaintTile({ pal, title, sub, paint, onPress, onInfo }: { pal: Palette; 
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title} style={({ pressed }) => [styles.paintTile, { backgroundColor: pal.surface, borderColor: pal.line, opacity: pressed ? 0.92 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] }]}>
       <Image source={src} style={styles.paintImg} resizeMode="cover" accessibilityIgnoresInvertColors />
       <View style={styles.paintText}>
-        <Text style={[styles.paintTitle, { color: pal.text }]} numberOfLines={2}>
+        <Scaled style={[styles.paintTitle, { color: pal.text }]} numberOfLines={2}>
           {title}
-        </Text>
+        </Scaled>
         {!!sub && (
-          <Text style={[styles.paintSub, { color: pal.muted }]} numberOfLines={2}>
+          <Scaled style={[styles.paintSub, { color: pal.muted }]} numberOfLines={3}>
             {sub}
-          </Text>
+          </Scaled>
         )}
       </View>
       {!!onInfo && (
