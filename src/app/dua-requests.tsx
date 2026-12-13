@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
+import { Scaled } from '@/components/Scaled';
 import { ActionSheetIOS, ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DuaHow } from '@/components/DuaHow';
@@ -110,8 +111,8 @@ export default function DuaRequests() {
 
   const composer = !signedIn ? (
     <Pressable onPress={needSignIn} style={[styles.card, { backgroundColor: pal.surface }]} accessibilityRole="button">
-      <Text style={[styles.cardTitle, { color: pal.text }]}>Ask the ummah to make dua for you</Text>
-      <Text style={[styles.small, { color: pal.accent, fontFamily: fonts.uiBold }]}>Sign in to ask, and to tell others you made dua for them</Text>
+      <Scaled style={[styles.cardTitle, { color: pal.text }]}>Ask the ummah to make dua for you</Scaled>
+      <Scaled style={[styles.small, { color: pal.accent, fontFamily: fonts.uiBold }]}>Sign in to ask, and to tell others you made dua for them</Scaled>
     </Pressable>
   ) : !acct.guidelinesAccepted ? (
     <View style={[styles.card, { backgroundColor: pal.surface }]}>
@@ -192,9 +193,9 @@ export default function DuaRequests() {
           <View style={{ gap: 10, marginBottom: 6 }}>
             <ExplainIntro id="duaothers" pal={pal} />
             <DuaHow pal={pal} open={how === '1'} />
-            <Text style={[styles.lead, { color: pal.muted }]}>
+            <Scaled style={[styles.lead, { color: pal.muted }]}>
               The Prophet ﷺ said the dua of a Muslim for their brother or sister in their absence is answered, and an angel says, “Ameen, and the same for you” (Sahih Muslim 2733).
-            </Text>
+            </Scaled>
             {composer}
             {mine.length > 0 && (
               <View style={[styles.card, { backgroundColor: mix(pal.surface, pal.accent, 0.06) }]}>
@@ -215,7 +216,7 @@ export default function DuaRequests() {
             {list === null && <ActivityIndicator color={pal.muted} style={{ marginTop: 20 }} />}
           </View>
         }
-        ListEmptyComponent={list ? <Text style={[styles.body, { color: pal.muted, textAlign: 'center', marginTop: 20 }]}>No requests right now. Be the first to ask.</Text> : undefined}
+        ListEmptyComponent={list ? <Scaled style={[styles.body, { color: pal.muted, textAlign: 'center', marginTop: 20 }]}>No requests right now. Be the first to ask.</Scaled> : undefined}
         renderItem={({ item: d }) => (
           <View style={[styles.card, { backgroundColor: pal.surface }]}>
             <Text style={[styles.request, { color: pal.text }]}>{d.body}</Text>
