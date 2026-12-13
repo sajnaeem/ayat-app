@@ -1,3 +1,4 @@
+import { Scaled } from '@/components/Scaled';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
@@ -105,8 +106,8 @@ export default function PrayerTab() {
           </View>
           <View style={{ flex: 1, gap: 3 }}>
             <Text style={[styles.eyebrow, { color: pal.accent }]}>NEW TO PRAYER?</Text>
-            <Text style={[styles.learnTitle, { color: pal.text }]}>Learn to pray</Text>
-            <Text style={[styles.sub, { color: pal.muted }]}>Every position with pictures and the words to say, then pray along</Text>
+            <Scaled style={[styles.learnTitle, { color: pal.text }]}>Learn to pray</Scaled>
+            <Scaled style={[styles.sub, { color: pal.muted }]}>Every position with pictures and the words to say, then pray along</Scaled>
           </View>
           <Icon name="chevron" size={18} color={pal.muted} />
         </Pressable>

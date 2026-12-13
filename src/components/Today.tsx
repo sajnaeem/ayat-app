@@ -112,7 +112,7 @@ export function Today({ pal }: { pal: Palette }) {
         <View style={{ flex: 1 }}>
           <Text style={[styles.eyebrow, { color: pal.accent }]}>TODAY</Text>
           <Text style={[styles.title, { color: pal.text }]}>Daily deeds</Text>
-          <Text style={[styles.sub, { color: all ? pal.accent : pal.muted }]}>{all ? 'MashaAllah, all done for today' : gentle ? 'Start with one. Whatever you do today counts.' : 'A simple way to connect with Allah'}</Text>
+          <Scaled style={[styles.sub, { color: all ? pal.accent : pal.muted }]}>{all ? 'MashaAllah, all done for today' : gentle ? 'Start with one. Whatever you do today counts.' : 'A simple way to connect with Allah'}</Scaled>
         </View>
         {all ? <GoldStar size={26} color={gold} /> : gentle ? null : <Text style={[styles.count, { color: pal.accent }]}>{count}/{total}</Text>}
       </View>
