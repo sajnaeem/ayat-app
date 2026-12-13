@@ -247,15 +247,15 @@ export function QuranIndex({ toPages = false, title = "Go to", close = false, ex
             </Pressable>
           </View>
           {pageOk ? (
-            <Text style={[styles.meta, { color: pal.muted }]}>
+            <Scaled style={[styles.meta, { color: pal.muted }]}>
               Page {typed} starts at {label(...pageStart(typed))} · Juz{" "}
               {juzOf(...pageStart(typed))}
-            </Text>
+            </Scaled>
           ) : (
-            <Text style={[styles.meta, { color: pal.muted }]}>
+            <Scaled style={[styles.meta, { color: pal.muted }]}>
               The page numbers of the printed Madani Mushaf, the copy most
               mosques use.
-            </Text>
+            </Scaled>
           )}
         </View>
       )}

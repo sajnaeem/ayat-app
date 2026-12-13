@@ -7,6 +7,7 @@ import { Glass, sky, SkyHero, skyPhase } from '@/components/SkyHero';
 import { calcDay } from '@/lib/prayertimes';
 import { showFeed } from '@/lib/nav';
 import { SURAHS } from '@/lib/quran';
+import { Scaled } from '@/components/Scaled';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ART } from '@/lib/art';
 import { Icon, IconName } from '@/components/Icon';
@@ -68,10 +69,10 @@ export default function QuranTab() {
         >
           <Image source={learnArt} style={{ width: 66, height: 66, borderRadius: 14 }} resizeMode="cover" accessibilityIgnoresInvertColors />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[styles.learnTitle, { color: lp.text }]}>Learn surahs for your prayer</Text>
-            <Text style={[styles.learnSub, { color: lp.muted }]}>
+            <Scaled style={[styles.learnTitle, { color: lp.text }]}>Learn surahs for your prayer</Scaled>
+            <Scaled style={[styles.learnSub, { color: lp.muted }]}>
               {learned ? `${learned} of ${LEARN.length} learned${next ? ` · next: ${next.name}` : ''}` : 'Short surahs, easiest first, one ayah at a time'}
-            </Text>
+            </Scaled>
           </View>
           <Icon name="chevron" size={16} color={lp.muted} />
         </Pressable>
