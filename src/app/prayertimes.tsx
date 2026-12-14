@@ -2,6 +2,7 @@ import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Scaled } from '@/components/Scaled';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExplainIntro, useExplain } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
@@ -74,10 +75,10 @@ export default function PrayerTimesScreen() {
 
       {!s.loc ? (
         <View style={[styles.center, { paddingHorizontal: 28, gap: 12 }]}>
-          <Text style={[styles.h2, { color: pal.text, textAlign: 'center' }]}>Prayer times wherever you are</Text>
-          <Text style={[styles.body, { color: pal.muted, textAlign: 'center' }]}>
+          <Scaled style={[styles.h2, { color: pal.text, textAlign: 'center' }]}>Prayer times wherever you are</Scaled>
+          <Scaled style={[styles.body, { color: pal.muted, textAlign: 'center' }]}>
             {denied ? 'Munib needs your location to work out the times. It stays on your phone and is never sent anywhere.' : 'Munib works out the times on your phone from where you are. Your location is never sent anywhere.'}
-          </Text>
+          </Scaled>
           <Pressable onPress={denied ? () => Linking.openSettings() : locate} style={[styles.btn, { backgroundColor: pal.text }]} accessibilityRole="button">
             {locating ? <ActivityIndicator color={pal.bg} /> : <Text style={[styles.btnText, { color: pal.bg }]}>{denied ? 'Open Settings' : 'Use my location'}</Text>}
           </Pressable>
@@ -140,30 +141,30 @@ export default function PrayerTimesScreen() {
               })}
           </View>
           {day && (
-            <Text style={[styles.small, { color: pal.muted }]}>
+            <Scaled style={[styles.small, { color: pal.muted }]}>
               The last third of the night (<Text onPress={() => setWhy('lastthird')} style={{ color: pal.accent, textDecorationLine: 'underline' }}>why it matters</Text>) begins at {hm(day.lastThird)}. Tap a bell for an alert when that prayer begins.
-            </Text>
+            </Scaled>
           )}
 
           <View style={[styles.card, { backgroundColor: pal.surface, borderColor: pal.line }]}>
             <Pressable onPress={() => setPick('method')} style={styles.setRow} accessibilityRole="button">
               <View style={{ flex: 1 }}>
-                <Text style={[styles.name, { color: pal.text }]}>Calculation</Text>
-                <Text style={[styles.small, { color: pal.muted }]}>{method.name}</Text>
+                <Scaled style={[styles.name, { color: pal.text }]}>Calculation</Scaled>
+                <Scaled style={[styles.small, { color: pal.muted }]}>{method.name}</Scaled>
               </View>
               <Icon name="chevron" size={16} color={pal.muted} />
             </Pressable>
             <Pressable onPress={() => setPick('asr')} style={[styles.setRow, { borderTopWidth: StyleSheet.hairlineWidth, borderColor: pal.line }]} accessibilityRole="button">
               <View style={{ flex: 1 }}>
-                <Text style={[styles.name, { color: pal.text }]}>Asr</Text>
-                <Text style={[styles.small, { color: pal.muted }]}>{s.asr === 'hanafi' ? 'Hanafi (later)' : 'Standard: Shafiʿi, Maliki, Hanbali'}</Text>
+                <Scaled style={[styles.name, { color: pal.text }]}>Asr</Scaled>
+                <Scaled style={[styles.small, { color: pal.muted }]}>{s.asr === 'hanafi' ? 'Hanafi (later)' : 'Standard: Shafiʿi, Maliki, Hanbali'}</Scaled>
               </View>
               <Icon name="chevron" size={16} color={pal.muted} />
             </Pressable>
             <Pressable onPress={locate} style={[styles.setRow, { borderTopWidth: StyleSheet.hairlineWidth, borderColor: pal.line }]} accessibilityRole="button">
               <View style={{ flex: 1 }}>
-                <Text style={[styles.name, { color: pal.text }]}>Location</Text>
-                <Text style={[styles.small, { color: pal.muted }]}>Updated {new Date(s.loc.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · tap to update</Text>
+                <Scaled style={[styles.name, { color: pal.text }]}>Location</Scaled>
+                <Scaled style={[styles.small, { color: pal.muted }]}>Updated {new Date(s.loc.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · tap to update</Scaled>
               </View>
               {locating ? <ActivityIndicator color={pal.muted} /> : <Icon name="compass" size={18} color={pal.muted} />}
             </Pressable>
@@ -172,14 +173,14 @@ export default function PrayerTimesScreen() {
           <Pressable onPress={() => router.push('/mosque')} style={[styles.card, styles.setRow, { backgroundColor: pal.surface, borderColor: pal.line }]} accessibilityRole="button">
             <Icon name="mosque" size={20} color={pal.accent} />
             <View style={{ flex: 1 }}>
-              <Text style={[styles.name, { color: pal.text }]}>{prefs.mosque ? prefs.mosque.name : 'Pray with your mosque'}</Text>
-              <Text style={[styles.small, { color: pal.muted }]}>{prefs.mosque ? 'Jama’ah times and alerts' : 'Add your mosque for its jama’ah times and alerts'}</Text>
+              <Scaled style={[styles.name, { color: pal.text }]}>{prefs.mosque ? prefs.mosque.name : 'Pray with your mosque'}</Scaled>
+              <Scaled style={[styles.small, { color: pal.muted }]}>{prefs.mosque ? 'Jama’ah times and alerts' : 'Add your mosque for its jama’ah times and alerts'}</Scaled>
             </View>
             <Icon name="chevron" size={16} color={pal.muted} />
           </Pressable>
-          <Text style={[styles.small, { color: pal.muted }]}>
+          <Scaled style={[styles.small, { color: pal.muted }]}>
             These are calculated times. Your mosque’s timetable may differ by a few minutes; when in doubt, follow your local mosque. Your location stays on your phone.
-          </Text>
+          </Scaled>
         </ScrollView>
       )}
 
@@ -196,8 +197,8 @@ export default function PrayerTimesScreen() {
               accessibilityRole="radio"
               accessibilityState={{ checked: m.id === s.method }}
             >
-              <Text style={[styles.name, { color: pal.text }]}>{m.name}</Text>
-              <Text style={[styles.small, { color: pal.muted }]}>{m.note}</Text>
+              <Scaled style={[styles.name, { color: pal.text }]}>{m.name}</Scaled>
+              <Scaled style={[styles.small, { color: pal.muted }]}>{m.note}</Scaled>
             </Pressable>
           ))}
         </ScrollView>
@@ -219,8 +220,8 @@ export default function PrayerTimesScreen() {
             accessibilityRole="radio"
             accessibilityState={{ checked: s.asr === id }}
           >
-            <Text style={[styles.name, { color: pal.text }]}>{name}</Text>
-            <Text style={[styles.small, { color: pal.muted }]}>{note}</Text>
+            <Scaled style={[styles.name, { color: pal.text }]}>{name}</Scaled>
+            <Scaled style={[styles.small, { color: pal.muted }]}>{note}</Scaled>
           </Pressable>
         ))}
       </Sheet>
