@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { showFeed } from '@/lib/nav';
 import { useCallback, useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Scaled } from '@/components/Scaled';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GuidelinesSheet } from '@/components/Guidelines';
 import { Icon } from '@/components/Icon';
@@ -119,8 +120,8 @@ export default function You() {
             accessibilityRole="button"
           >
             <Text style={[styles.eyebrow, { color: pal.accent }]}>MAKE MUNIB YOURS</Text>
-            <Text style={[styles.rowTitle, { color: pal.text }]}>Sign in to keep your progress safe, reflect with others and read together.</Text>
-            <Text style={[styles.sub, { color: pal.accent, fontFamily: fonts.uiBold }]}>Sign in or create a free account</Text>
+            <Scaled style={[styles.rowTitle, { color: pal.text }]}>Sign in to keep your progress safe, reflect with others and read together.</Scaled>
+            <Scaled style={[styles.sub, { color: pal.accent, fontFamily: fonts.uiBold }]}>Sign in or create a free account</Scaled>
           </Pressable>
         )}
         {acct.online && !!acct.userId && (
@@ -137,13 +138,13 @@ export default function You() {
         <View style={[styles.card, styles.pad, { backgroundColor: hp.surface }]}>
           <Text style={[styles.eyebrow, { color: hp.accent }]}>YOUR READING</Text>
           <Text style={[styles.big, { color: hp.text }]}>
-            {total.toLocaleString('en-GB')} <Text style={[styles.sub, { color: hp.muted }]}>of 6,236 ayat</Text>
+            {total.toLocaleString('en-GB')} <Scaled style={[styles.sub, { color: hp.muted }]}>of 6,236 ayat</Scaled>
           </Text>
           <Bar pal={hp} pct={Math.min(1, total / 6236)} />
           {prefs.dailyGoal > 0 && (
-            <Text style={[styles.sub, { color: hp.muted, marginTop: 8 }]}>
+            <Scaled style={[styles.sub, { color: hp.muted, marginTop: 8 }]}>
               Today: {Math.min(progress.days[dayKey()] ?? 0, 9999)} of your {prefs.dailyGoal} ayat{(progress.days[dayKey()] ?? 0) >= prefs.dailyGoal ? '  ·  done, alhamdulillah' : ''}
-            </Text>
+            </Scaled>
           )}
           <View style={[styles.stats, { borderTopColor: hp.line }]}>
             <Stat pal={hp} n={week} label="This week" />
@@ -176,7 +177,7 @@ export default function You() {
         <Group pal={pal}>
           {saves.length === 0 ? (
             <View style={styles.pad}>
-              <Text style={[styles.sub, { color: pal.muted }]}>Tap the bookmark on any ayah to keep it here.</Text>
+              <Scaled style={[styles.sub, { color: pal.muted }]}>Tap the bookmark on any ayah to keep it here.</Scaled>
             </View>
           ) : (
             saves.map(([k], i) => {
