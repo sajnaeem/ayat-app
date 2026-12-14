@@ -3,6 +3,7 @@ import { MeButton } from '@/components/MeButton';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Scaled } from '@/components/Scaled';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useExplain } from '@/components/Explain';
 import { Group, Row, Section, Tile, TileGrid } from '@/components/List';
@@ -51,14 +52,14 @@ export default function TogetherTab() {
           {stats && stats.week > 0 ? (
             <>
               <Text style={[styles.ummahBig, { color: '#FFFFFF' }]}>{stats.week.toLocaleString('en-GB')}</Text>
-              <Text style={[styles.ummahSub, { color: '#FFFFFF' }]}>{stats.week === 1 ? 'ayah' : 'ayat'} read on Munib this week{stats.today ? ` · ${stats.today.toLocaleString('en-GB')} today` : ''}</Text>
+              <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>{stats.week === 1 ? 'ayah' : 'ayat'} read on Munib this week{stats.today ? ` · ${stats.today.toLocaleString('en-GB')} today` : ''}</Scaled>
             </>
           ) : (
-            <Text style={[styles.ummahSub, { color: '#FFFFFF' }]}>Every ayah you read adds to everyone’s total.</Text>
+            <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>Every ayah you read adds to everyone’s total.</Scaled>
           )}
-          <Text style={[styles.ummahNote, { color: 'rgba(255,255,255,0.78)' }]}>Only the total is counted, never who read what.</Text>
+          <Scaled style={[styles.ummahNote, { color: 'rgba(255,255,255,0.78)' }]}>Only the total is counted, never who read what.</Scaled>
           <Pressable onPress={() => explain('ummah')} hitSlop={8} accessibilityRole="button" style={{ alignSelf: 'flex-start', marginTop: 4 }}>
-            <Text style={[styles.ummahNote, { color: '#FFFFFF', textDecorationLine: 'underline', marginTop: 0 }]}>What is the ummah?</Text>
+            <Scaled style={[styles.ummahNote, { color: '#FFFFFF', textDecorationLine: 'underline', marginTop: 0 }]}>What is the ummah?</Scaled>
           </Pressable>
         </View>
 
