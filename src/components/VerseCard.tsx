@@ -2,6 +2,7 @@ import { memo, ReactNode, useEffect, useMemo, useReducer, useRef, useState } fro
 import { learnSurah } from '@/lib/learn';
 import { textScale, usePrefs } from '@/lib/store';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Scaled } from '@/components/Scaled';
 import Animated, { Easing, FadeIn, FadeOut, SharedValue, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { arabicNumber, ayahWords, chapterTranslator, LANGS, LangId, liveVerse, loadChapter, loadedChapter, MOODS, MoodId, translationFor, Verse } from '@/lib/quran';
 import { fonts, mix, Palette, Tone } from '@/lib/theme';
@@ -317,14 +318,14 @@ export const VerseCard = memo(function VerseCard(props: Props) {
           </View>
           {moodHit && (
             <Reveal p={p} start={60}>
-              <Text style={[styles.because, { color: tone.accent }]}>
+              <Scaled style={[styles.because, { color: tone.accent }]}>
                 {moodHit.when}
                 {moodHit.help ? (
                   <Text onPress={props.onSupport} style={{ color: muted, textDecorationLine: 'underline' }} accessibilityRole="link">
                     {'  ·  Someone to talk to'}
                   </Text>
                 ) : null}
-              </Text>
+              </Scaled>
             </Reveal>
           )}
 
