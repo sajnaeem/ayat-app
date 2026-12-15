@@ -4,6 +4,7 @@ import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Scaled } from '@/components/Scaled';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { useToast } from '@/components/Toast';
@@ -153,7 +154,7 @@ export default function LearnSurahScreen() {
         </Pressable>
         <View style={{ flex: 1, alignItems: 'center' }}>
           <Text style={[styles.title, { color: pal.text }]}>{l.name}</Text>
-          <Text style={[styles.small, { color: pal.muted }]}>{l.meaning}</Text>
+          <Scaled style={[styles.small, { color: pal.muted }]}>{l.meaning}</Scaled>
         </View>
         <Text style={[styles.arTitle, { color: pal.text }]}>{SURAHS[l.s - 1][1]}</Text>
       </View>
@@ -193,7 +194,7 @@ export default function LearnSurahScreen() {
         ) : (
           <>
             <Text style={[styles.eyebrow, { color: pal.accent }]}>PUT IT TOGETHER</Text>
-            <Text style={[styles.small, { color: pal.muted }]}>Listen to the whole surah, then hide the words and say it yourself.</Text>
+            <Scaled style={[styles.small, { color: pal.muted }]}>Listen to the whole surah, then hide the words and say it yourself.</Scaled>
             {l.ayat.map((a, i) => (
               <View key={i} style={{ opacity: play?.mode === 'all' && play.i !== i ? 0.5 : 1 }}>
                 <AyahBlock a={a} i={i} pal={pal} scale={scale * 0.85} hide={hide} shown={shown} reveal={(k) => setShown((x) => new Set(x).add(k))} word={word} />
@@ -201,7 +202,7 @@ export default function LearnSurahScreen() {
             ))}
           </>
         )}
-        <Text style={[styles.small, { color: pal.muted }]}>{l.note}</Text>
+        <Scaled style={[styles.small, { color: pal.muted }]}>{l.note}</Scaled>
       </ScrollView>
 
       {/* Controls */}
@@ -225,7 +226,7 @@ export default function LearnSurahScreen() {
               {play?.mode === 'one' && <Text style={[styles.small, { color: pal.muted }]}>{play.left} left</Text>}
             </View>
           ) : (
-            <Text style={[styles.small, { color: pal.muted, flex: 1 }]}>{play ? `Ayah ${play.i + 1} of ${n}` : 'Plays every ayah in order'}</Text>
+            <Scaled style={[styles.small, { color: pal.muted, flex: 1 }]}>{play ? `Ayah ${play.i + 1} of ${n}` : 'Plays every ayah in order'}</Scaled>
           )}
           <Pressable
             onPress={() => {
@@ -277,14 +278,14 @@ function Practice(p: { pal: Palette; recording: boolean; seconds: number; has: b
           <Text style={[styles.practiceTitle, { color: pal.text }]}>
             {p.recording ? `Recording… 0:${String(p.seconds).padStart(2, '0')}` : p.has ? 'Got it. Now compare.' : 'Record yourself'}
           </Text>
-          <Text style={[styles.small, { color: pal.muted }]}>
+          <Scaled style={[styles.small, { color: pal.muted }]}>
             {p.recording ? 'Say the ayah, then tap to stop.' : p.has ? 'Listen for any word that sounds different, then try again.' : 'Tap the mic and say the ayah. Hide the words first to test yourself.'}
-          </Text>
+          </Scaled>
         </View>
       </View>
       {p.denied && (
         <Pressable onPress={() => Linking.openSettings()} accessibilityRole="button">
-          <Text style={[styles.small, { color: red }]}>Munib needs the microphone for this. Tap to allow it in Settings.</Text>
+          <Scaled style={[styles.small, { color: red }]}>Munib needs the microphone for this. Tap to allow it in Settings.</Scaled>
         </Pressable>
       )}
       {p.has && !p.recording && (
@@ -298,7 +299,7 @@ function Practice(p: { pal: Palette; recording: boolean; seconds: number; has: b
           </Pressable>
         </View>
       )}
-      <Text style={[styles.small, { color: pal.muted }]}>Your recording stays on your phone and is gone when you leave this screen.</Text>
+      <Scaled style={[styles.small, { color: pal.muted }]}>Your recording stays on your phone and is gone when you leave this screen.</Scaled>
     </View>
   );
 }
