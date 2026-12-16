@@ -47,7 +47,7 @@ export default function QuranTab() {
       hero={
         <SkyHero phase={phase} top={insets.top} height={230}>
           <Text style={sky.title}>Quran</Text>
-          <Text style={sky.eyebrow}>{SURAHS[at.s - 1]?.[0] ?? ''} · ayah {at.a} · page {pageOf(at.s, at.a)}</Text>
+          <Scaled style={sky.eyebrow}>{SURAHS[at.s - 1]?.[0] ?? ''} · ayah {at.a} · page {pageOf(at.s, at.a)}</Scaled>
           <View style={{ flex: 1 }} />
           <Pressable onPress={() => { prefs.readAt(at.s, at.a); showFeed(router); }} accessibilityRole="button" accessibilityLabel="Continue reading where you left off">
             <Glass style={styles.cont}>
