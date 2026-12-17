@@ -16,6 +16,7 @@ import { isLearned } from '@/lib/learn';
 import { useProgress } from '@/lib/progress';
 import { textScale, usePrefs } from '@/lib/store';
 import { fonts, mix, Palette, usePalette } from '@/lib/theme';
+import { Scaled } from '@/components/Scaled';
 import { FigureSwitch } from '@/components/FigureSwitch';
 
 /** Short surahs offered for the "recite a surah" step (easiest first). */
@@ -176,8 +177,8 @@ export default function PrayStepper() {
           <View style={[styles.guideCard, { backgroundColor: guide === 'off' ? pal.surface : mix(pal.surface, pal.accent, 0.1) }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <View style={{ flex: 1 }}>
-                <Text style={[styles.rowTitle, { color: pal.text }]}>{guide === 'off' ? 'Guide me with recitation' : guide === 'on' ? 'Guiding you' : 'Paused'}</Text>
-                <Text style={[styles.small, { color: pal.muted }]}>{guide === 'off' ? (PARKED.reciterClips ? 'Hear al-Fatihah and your surah recited, moving on by itself' : 'Hear each step recited, moving on by itself') : now?.ayah != null ? `Reciting ayah ${now.ayah + 1}` : now?.clip ? 'Listen and say it with the recording' : 'Moving to the next step…'}</Text>
+                <Scaled style={[styles.rowTitle, { color: pal.text }]}>{guide === 'off' ? 'Guide me with recitation' : guide === 'on' ? 'Guiding you' : 'Paused'}</Scaled>
+                <Scaled style={[styles.small, { color: pal.muted }]}>{guide === 'off' ? (PARKED.reciterClips ? 'Hear al-Fatihah and your surah recited, moving on by itself' : 'Hear each step recited, moving on by itself') : now?.ayah != null ? `Reciting ayah ${now.ayah + 1}` : now?.clip ? 'Listen and say it with the recording' : 'Moving to the next step…'}</Scaled>
               </View>
               <Pressable onPress={() => setGuide((g) => (g === 'on' ? 'paused' : 'on'))} style={[styles.listen, { backgroundColor: pal.text }]} accessibilityRole="button" accessibilityLabel={guide === 'on' ? 'Pause the guide' : 'Start the guide'}>
                 <Icon name={guide === 'on' ? 'pause' : 'play'} size={16} color={pal.bg} fill={guide !== 'on'} />
@@ -189,9 +190,9 @@ export default function PrayStepper() {
                 </Pressable>
               )}
             </View>
-            <Text style={[styles.tiny, { color: pal.muted }]}>
+            <Scaled style={[styles.tiny, { color: pal.muted }]}>
               A learning aid while you memorise the words. Many scholars say you shouldn’t follow a recording as if it were an imam, so practise with it, move on to praying from memory as soon as you can, and ask your local imam how best to use it while you learn.
-            </Text>
+            </Scaled>
           </View>
         )}
         <View style={[styles.art, { backgroundColor: mix(pal.surface, pal.accent, pal.dark ? 0.16 : 0.09) }]}>
