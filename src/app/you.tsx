@@ -155,10 +155,10 @@ export default function You() {
         </View>
         <View style={[styles.card, styles.pad, { backgroundColor: pal.surface }]}>
           <View style={styles.rowBetween}>
-            <Text style={[styles.rowTitle, { color: pal.text }]}>Juz' ʿAmma</Text>
-            <Text style={[styles.sub, { color: pal.muted }]}>
+            <Scaled style={[styles.rowTitle, { color: pal.text }]}>Juz' ʿAmma</Scaled>
+            <Scaled style={[styles.sub, { color: pal.muted }]}>
               {juz} of {JUZ_AMMA_AYAT} ayat
-            </Text>
+            </Scaled>
           </View>
           <Bar pal={pal} pct={juz / JUZ_AMMA_AYAT} />
           {done.length > 0 && (
