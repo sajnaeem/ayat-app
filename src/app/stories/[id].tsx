@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { FREE_STORIES, usePlus } from '@/lib/plus';
 import { NIGHT, SLEEP_DUA_ID, STORIES } from '@/data/bedtime';
 import { DUA_TOPICS } from '@/data/duas';
@@ -127,32 +128,32 @@ export default function Story() {
       </View>
       <ScrollView ref={scroll} contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: insets.bottom + 190 }}>
         <Text style={[styles.about, { color: NIGHT.accent }]}>{st.about.toUpperCase()}</Text>
-        <Text style={[styles.title, { color: part === 0 ? NIGHT.accent : NIGHT.text }]}>{st.title}</Text>
+        <Scaled style={[styles.title, { color: part === 0 ? NIGHT.accent : NIGHT.text }]}>{st.title}</Scaled>
         {st.paras.map((p, i) => (
-          <Text
+          <Scaled
             key={i}
             onLayout={(e) => (ys.current[i] = e.nativeEvent.layout.y)}
             style={[styles.para, { color: NIGHT.text, opacity: part < 1 || part === i + 1 ? 1 : 0.45 }]}
           >
             {p}
-          </Text>
+          </Scaled>
         ))}
         <View style={[styles.box, { borderColor: NIGHT.line, backgroundColor: NIGHT.card }]}>
           <Text style={[styles.boxEyebrow, { color: NIGHT.accent }]}>TALK ABOUT IT</Text>
-          <Text style={[styles.boxText, { color: NIGHT.text, opacity: part < 1 || part === st.paras.length + 1 ? 1 : 0.6 }]}>{st.think}</Text>
+          <Scaled style={[styles.boxText, { color: NIGHT.text, opacity: part < 1 || part === st.paras.length + 1 ? 1 : 0.6 }]}>{st.think}</Scaled>
         </View>
         {sleepDua && (
           <View style={[styles.box, { borderColor: NIGHT.line, backgroundColor: NIGHT.card }]}>
             <Text style={[styles.boxEyebrow, { color: NIGHT.accent }]}>BEFORE YOU SLEEP</Text>
-            <Text style={[styles.ar, { color: NIGHT.text }]}>{sleepDua.ar}</Text>
-            <Text style={[styles.tl, { color: NIGHT.accent }]}>{sleepDua.tl}</Text>
-            <Text style={[styles.boxText, { color: NIGHT.text }]}>{sleepDua.en}</Text>
-            <Text style={[styles.small, { color: NIGHT.muted }]}>{sleepDua.src}</Text>
+            <Scaled style={[styles.ar, { color: NIGHT.text }]}>{sleepDua.ar}</Scaled>
+            <Scaled style={[styles.tl, { color: NIGHT.accent }]}>{sleepDua.tl}</Scaled>
+            <Scaled style={[styles.boxText, { color: NIGHT.text }]}>{sleepDua.en}</Scaled>
+            <Scaled style={[styles.small, { color: NIGHT.muted }]}>{sleepDua.src}</Scaled>
           </View>
         )}
-        <Text style={[styles.small, { color: NIGHT.muted, marginTop: 18 }]}>
+        <Scaled style={[styles.small, { color: NIGHT.muted, marginTop: 18 }]}>
           From {st.sources}. Narrated by an AI voice. Being checked by a scholar.
-        </Text>
+        </Scaled>
       </ScrollView>
 
       <View style={[styles.dock, { paddingBottom: insets.bottom + 12, backgroundColor: NIGHT.bg, borderColor: NIGHT.line }]}>
