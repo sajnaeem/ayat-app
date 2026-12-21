@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from './Icon';
+import { Scaled } from './Scaled';
 import { Sheet } from './Sheet';
 import { explainer } from '@/data/explainers';
 import { textScale, usePrefs } from '@/lib/store';
@@ -75,7 +76,7 @@ export function ExplainIntro({ id, pal, style, compact }: { id: string; pal: Pal
       <View style={style}>
         <Pressable onPress={() => open(id)} style={styles.link} accessibilityRole="button" hitSlop={8}>
           <Icon name="info" size={15} color={pal.accent} />
-          <Text style={[styles.linkText, { color: pal.accent }]}>{e.ask}</Text>
+          <Scaled style={[styles.linkText, { color: pal.accent }]}>{e.ask}</Scaled>
         </Pressable>
         {sheet}
       </View>
@@ -84,8 +85,8 @@ export function ExplainIntro({ id, pal, style, compact }: { id: string; pal: Pal
   return (
     <View style={[styles.card, pal.bold ? { backgroundColor: pal.pop.teal, borderColor: pal.pop.teal } : { backgroundColor: mix(pal.surface, pal.accent, pal.dark ? 0.16 : 0.08), borderColor: mix(pal.surface, pal.accent, 0.3) }, style]}>
       <Text style={[styles.eyebrow, { color: pal.bold ? 'rgba(255,255,255,0.8)' : pal.accent }]}>NEW TO THIS?</Text>
-      <Text style={[styles.cardTitle, { color: pal.bold ? '#FFFFFF' : pal.text }]}>{e.ask}</Text>
-      <Text style={[styles.body, { color: pal.bold ? '#FFFFFF' : pal.text }]}>{e.short}</Text>
+      <Scaled style={[styles.cardTitle, { color: pal.bold ? '#FFFFFF' : pal.text }]}>{e.ask}</Scaled>
+      <Scaled style={[styles.body, { color: pal.bold ? '#FFFFFF' : pal.text }]}>{e.short}</Scaled>
       <View style={styles.actions}>
         <Pressable onPress={() => open(id)} style={[styles.btn, { backgroundColor: pal.bold ? '#FFFFFF' : pal.accent }]} accessibilityRole="button">
           <Text style={[styles.btnText, { color: pal.bold ? '#0D0F0E' : pal.onAccent }]}>Learn more</Text>
