@@ -6,6 +6,7 @@ import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, T
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { PostViewer } from '@/components/PostViewer';
 import { useToast } from '@/components/Toast';
 import { useAccount } from '@/lib/account';
@@ -184,7 +185,7 @@ export default function Search() {
             <Row pal={pal} icon="book" title="All 114 surahs" sub="Browse the whole Quran" onPress={() => router.push('/read')} />
             <Row pal={pal} icon="heart" title="Find a dua" sub="Say what’s happening, get duas for it" onPress={() => router.push('/duas')} />
             <Label pal={pal} text="Try searching" />
-            <Text style={[styles.hint, { color: pal.muted }]}>A surah ("Mulk", "36"), an ayah ("2:255"), a feeling ("anxious"), any word in the Quran, in English or Arabic ("patience", "صبر"), or someone's name.</Text>
+            <Scaled style={[styles.hint, { color: pal.muted }]}>A surah ("Mulk", "36"), an ayah ("2:255"), a feeling ("anxious"), any word in the Quran, in English or Arabic ("patience", "صبر"), or someone's name.</Scaled>
           </>
         ) : (
           <>
@@ -202,14 +203,14 @@ export default function Search() {
                 ))}
                 {!!hits?.list.length && (
                   <>
-                    <Text style={[styles.sub, { color: pal.muted, marginTop: 6 }]}>
+                    <Scaled style={[styles.sub, { color: pal.muted, marginTop: 6 }]}>
                       {hits.total === 1 ? '1 ayah' : `${hits.total.toLocaleString('en-GB')} ayat`} in the Quran{isArabic(t) ? '' : ` mention “${t}”`}
-                    </Text>
+                    </Scaled>
                     {hits.list.slice(0, tab === 'all' ? 4 : more).map((h) => (
                       <Pressable key={h.key} onPress={() => openAt(h.s, h.a)} style={[styles.card, { backgroundColor: pal.surface }]} accessibilityRole="button">
-                        <Text style={[styles.key, { color: pal.accent }]}>
+                        <Scaled style={[styles.key, { color: pal.accent }]}>
                           {SURAHS[h.s - 1][0]} {h.key}
-                        </Text>
+                        </Scaled>
                         {isArabic(t) && (
                           <Text style={[styles.ar, { color: pal.text, textAlign: 'right', lineHeight: 34 }]} numberOfLines={2}>
                             {h.ar}
@@ -220,24 +221,24 @@ export default function Search() {
                     ))}
                     {tab === 'all' && hits.list.length > 4 && (
                       <Pressable onPress={() => setTab('quran')} style={{ paddingVertical: 6 }}>
-                        <Text style={[styles.sub, { color: pal.accent, fontFamily: fonts.uiBold }]}>See all {hits.total.toLocaleString('en-GB')} in the Quran</Text>
+                        <Scaled style={[styles.sub, { color: pal.accent, fontFamily: fonts.uiBold }]}>See all {hits.total.toLocaleString('en-GB')} in the Quran</Scaled>
                       </Pressable>
                     )}
                     {tab === 'quran' && hits.list.length > more && (
                       <Pressable onPress={() => setMore((m) => m + 30)} style={{ paddingVertical: 8, alignItems: 'center' }}>
-                        <Text style={[styles.sub, { color: pal.accent, fontFamily: fonts.uiBold }]}>Show more</Text>
+                        <Scaled style={[styles.sub, { color: pal.accent, fontFamily: fonts.uiBold }]}>Show more</Scaled>
                       </Pressable>
                     )}
                     {tab === 'quran' && hits.total > hits.list.length && hits.list.length <= more && (
-                      <Text style={[styles.sub, { color: pal.muted, textAlign: 'center' }]}>Showing the first {hits.list.length}. Add another word to narrow it down.</Text>
+                      <Scaled style={[styles.sub, { color: pal.muted, textAlign: 'center' }]}>Showing the first {hits.list.length}. Add another word to narrow it down.</Scaled>
                     )}
                   </>
                 )}
                 {!hits?.list.length && local.ayat.slice(0, cap(4)).map((v) => (
                   <Pressable key={v.k} onPress={() => openAt(v.s, v.a)} style={[styles.card, { backgroundColor: pal.surface }]} accessibilityRole="button">
-                    <Text style={[styles.key, { color: pal.accent }]}>
+                    <Scaled style={[styles.key, { color: pal.accent }]}>
                       {v.name} {v.k.replace('-', '–')}
-                    </Text>
+                    </Scaled>
                     <Highlight pal={pal} text={(v.tr[prefs.lang] ?? v.tr.en ?? []).join(' ')} q={t} lines={3} />
                   </Pressable>
                 ))}
@@ -259,11 +260,11 @@ export default function Search() {
                       <Pressable onPress={() => router.push(`/profile/${p.id}`)} style={styles.personMain} accessibilityRole="button">
                         <Avatar id={p.id} name={p.handle} size={42} />
                         <View style={{ flex: 1, gap: 1 }}>
-                          <Text style={[styles.rowTitle, { color: pal.text }]}>{p.handle}</Text>
-                          <Text style={[styles.sub, { color: pal.muted }]} numberOfLines={1}>
+                          <Scaled style={[styles.rowTitle, { color: pal.text }]}>{p.handle}</Scaled>
+                          <Scaled style={[styles.sub, { color: pal.muted }]} numberOfLines={1}>
                             {p.followers} {p.followers === 1 ? 'follower' : 'followers'}
                             {p.bio ? ` · ${p.bio}` : ''}
-                          </Text>
+                          </Scaled>
                         </View>
                       </Pressable>
                       <Pressable onPress={() => toggleFollow(p)} style={[styles.follow, { backgroundColor: p.i_follow ? pal.bg : pal.accent }]} accessibilityRole="button">
@@ -289,10 +290,10 @@ export default function Search() {
                         <View style={styles.postHead}>
                           <Avatar id={p.user_id} name={p.handle} size={24} />
                           <Text style={[styles.postBy, { color: pal.text }]}>{p.handle}</Text>
-                          {p.kind !== 'text' && <Text style={[styles.sub, { color: pal.muted }]}>{p.kind === 'image' ? 'Photo' : 'Video'}</Text>}
+                          {p.kind !== 'text' && <Scaled style={[styles.sub, { color: pal.muted }]}>{p.kind === 'image' ? 'Photo' : 'Video'}</Scaled>}
                         </View>
                         <Highlight pal={pal} text={p.body} q={t} lines={4} />
-                        {!!p.source && <Text style={[styles.sub, { color: pal.muted }]}>{p.source}</Text>}
+                        {!!p.source && <Scaled style={[styles.sub, { color: pal.muted }]}>{p.source}</Scaled>}
                       </Pressable>
                     ))}
               </>
@@ -301,11 +302,11 @@ export default function Search() {
             {(() => {
               const waiting = online && (people === null || posts === null) && t.length >= 2;
               const shown = (show('quran') ? quranCount : 0) + (show('people') ? people?.length ?? 0 : 0) + (show('posts') ? posts?.length ?? 0 : 0);
-              if (hitErr && tab === 'quran') return <Text style={[styles.hint, { color: pal.muted, textAlign: 'center', marginTop: 24 }]}>Couldn’t load Quran search. Check your connection and try again.</Text>;
+              if (hitErr && tab === 'quran') return <Scaled style={[styles.hint, { color: pal.muted, textAlign: 'center', marginTop: 24 }]}>Couldn’t load Quran search. Check your connection and try again.</Scaled>;
               if (tab === 'quran' && hits === null && t.length >= 2 && !/^\d/.test(t)) return <ActivityIndicator color={pal.accent} style={{ marginTop: 16 }} />;
               if (waiting && tab === 'all') return <ActivityIndicator color={pal.accent} style={{ marginTop: 16 }} />;
               if (!waiting && shown === 0 && (online || tab === 'quran' || tab === 'all'))
-                return <Text style={[styles.hint, { color: pal.muted, textAlign: 'center', marginTop: 24 }]}>Nothing found for “{t}”.</Text>;
+                return <Scaled style={[styles.hint, { color: pal.muted, textAlign: 'center', marginTop: 24 }]}>Nothing found for “{t}”.</Scaled>;
               return null;
             })()}
           </>
@@ -342,8 +343,8 @@ function Row({ pal, icon, num, title, sub, right, onPress }: { pal: Palette; ico
         {icon ? <Icon name={icon} size={17} color={pal.accent} /> : <Text style={[styles.num, { color: pal.accent }]}>{num}</Text>}
       </View>
       <View style={{ flex: 1, gap: 1 }}>
-        <Text style={[styles.rowTitle, { color: pal.text }]}>{title}</Text>
-        {!!sub && <Text style={[styles.sub, { color: pal.muted }]}>{sub}</Text>}
+        <Scaled style={[styles.rowTitle, { color: pal.text }]}>{title}</Scaled>
+        {!!sub && <Scaled style={[styles.sub, { color: pal.muted }]}>{sub}</Scaled>}
       </View>
       {right ? <Text style={[styles.ar, { color: pal.text }]}>{right}</Text> : <Icon name="chevron" size={15} color={pal.muted} />}
     </Pressable>
@@ -355,9 +356,9 @@ function Highlight({ pal, text, q, lines }: { pal: Palette; text: string; q: str
   const i = text.toLowerCase().indexOf(q.toLowerCase());
   if (i < 0)
     return (
-      <Text style={[styles.body, { color: pal.text }]} numberOfLines={lines}>
+      <Scaled style={[styles.body, { color: pal.text }]} numberOfLines={lines}>
         {text}
-      </Text>
+      </Scaled>
     );
   // Begin on a whole word, never in the middle of one ("…orah and followed up").
   let start = Math.max(0, i - 60);
@@ -366,12 +367,12 @@ function Highlight({ pal, text, q, lines }: { pal: Palette; text: string; q: str
     start = sp >= 0 && sp < i ? sp + 1 : i;
   }
   return (
-    <Text style={[styles.body, { color: pal.text }]} numberOfLines={lines}>
+    <Scaled style={[styles.body, { color: pal.text }]} numberOfLines={lines}>
       {start > 0 ? '…' : ''}
       {text.slice(start, i)}
       <Text style={{ fontFamily: fonts.uiBold, color: pal.accent }}>{text.slice(i, i + q.length)}</Text>
       {text.slice(i + q.length)}
-    </Text>
+    </Scaled>
   );
 }
 
