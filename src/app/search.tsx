@@ -204,7 +204,7 @@ export default function Search() {
                 {!!hits?.list.length && (
                   <>
                     <Scaled style={[styles.sub, { color: pal.muted, marginTop: 6 }]}>
-                      {hits.total === 1 ? '1 ayah' : `${hits.total.toLocaleString('en-GB')} ayat`} in the Quran{isArabic(t) ? '' : ` mention “${t}”`}
+                      {hits.total === 1 ? '1 ayah' : `${hits.total.toLocaleString('en-GB')} ayat`} in the Quran{isArabic(t) ? '' : ` mention${hits.total === 1 ? 's' : ''} “${t}”`}
                     </Scaled>
                     {hits.list.slice(0, tab === 'all' ? 4 : more).map((h) => (
                       <Pressable key={h.key} onPress={() => openAt(h.s, h.a)} style={[styles.card, { backgroundColor: pal.surface }]} accessibilityRole="button">
