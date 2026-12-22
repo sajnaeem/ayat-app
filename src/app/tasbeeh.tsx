@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, G, Path, RadialGradient, Stop } from 'react-native-svg';
 import { ExplainIntro } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { EMERALD, GOLD, GOLD_DEEP, GOLD_LIGHT, jewel, JewelGround, jewelPalette, star8 } from '@/components/Jewel';
 import { TasbeehShare } from '@/components/TasbeehShare';
 import { usePrefs } from '@/lib/store';
@@ -102,9 +103,9 @@ export default function Tasbeeh() {
     <View style={styles.root}>
       <JewelGround look={EMERALD} />
       <View style={[styles.head, { paddingTop: insets.top + 12 }]}>
-        <View>
+        <View style={{ flex: 1, paddingRight: 10 }}>
           <Text style={styles.title}>Tasbeeh</Text>
-          <Text style={styles.sub}>Remember Allah, one bead at a time</Text>
+          <Scaled style={styles.sub}>Remember Allah, one bead at a time</Scaled>
         </View>
         <Pressable onPress={() => router.back()} style={[jewel.glass, jewel.round]} accessibilityRole="button" accessibilityLabel="Close" hitSlop={8}>
           <Icon name="close" size={18} color="#FFFFFF" />
@@ -245,9 +246,9 @@ export default function Tasbeeh() {
             <Text style={styles.shareText}>Share, and invite someone</Text>
           </Pressable>
         )}
-        <Text style={styles.note}>
+        <Scaled style={styles.note}>
           {t.set ? 'After each prayer: 33 SubhanAllah, 33 Alhamdulillah, 34 Allahu Akbar (Sahih Muslim 596). ' : ''}Your counts stay on your phone unless you share them.
-        </Text>
+        </Scaled>
       </ScrollView>
       <TasbeehShare data={sharing ? { phrase, today: todayCount, total: t.total } : null} onClose={() => setSharing(false)} />
     </View>
