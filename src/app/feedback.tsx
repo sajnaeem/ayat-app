@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { useToast } from '@/components/Toast';
 import { useAccount } from '@/lib/account';
 import { useProgress } from '@/lib/progress';
@@ -86,7 +87,7 @@ export default function Feedback() {
       {sent ? (
         <View style={[styles.done, { paddingBottom: insets.bottom + 40 }]}>
           <Text style={[styles.doneTitle, { color: pal.text }]}>JazakAllahu khayran</Text>
-          <Text style={[styles.body, { color: pal.muted }]}>We read every message. Thank you for helping make Munib better.</Text>
+          <Scaled style={[styles.body, { color: pal.muted }]}>We read every message. Thank you for helping make Munib better.</Scaled>
           <Pressable onPress={() => router.back()} style={[styles.btn, { backgroundColor: pal.text }]} accessibilityRole="button">
             <Text style={[styles.btnText, { color: pal.bg }]}>Done</Text>
           </Pressable>
@@ -98,8 +99,8 @@ export default function Feedback() {
               const on = x.id === kind;
               return (
                 <Pressable key={x.id} onPress={() => setKind(x.id)} style={[styles.opt, { borderColor: on ? pal.accent : pal.line, borderWidth: on ? 2 : 1 }]} accessibilityRole="radio" accessibilityState={{ checked: on }}>
-                  <Text style={[styles.optTitle, { color: pal.text }]}>{x.title}</Text>
-                  <Text style={[styles.optSub, { color: pal.muted }]}>{x.sub}</Text>
+                  <Scaled style={[styles.optTitle, { color: pal.text }]}>{x.title}</Scaled>
+                  <Scaled style={[styles.optSub, { color: pal.muted }]}>{x.sub}</Scaled>
                 </Pressable>
               );
             })}
@@ -126,17 +127,17 @@ export default function Feedback() {
             </View>
           ) : (
             <Pressable onPress={pick} style={[styles.attach, { borderColor: pal.line }]} accessibilityRole="button">
-              <Text style={[styles.optTitle, { color: pal.text }]}>Attach a screenshot</Text>
-              <Text style={[styles.optSub, { color: pal.muted }]}>Optional, but it helps us fix things faster</Text>
+              <Scaled style={[styles.optTitle, { color: pal.text }]}>Attach a screenshot</Scaled>
+              <Scaled style={[styles.optSub, { color: pal.muted }]}>Optional, but it helps us fix things faster</Scaled>
             </Pressable>
           )}
 
           <Pressable onPress={send} disabled={!message.trim() || sending} style={[styles.btn, { backgroundColor: pal.text, opacity: !message.trim() || sending ? 0.4 : 1 }]} accessibilityRole="button">
             <Text style={[styles.btnText, { color: pal.bg }]}>{sending ? 'Sending…' : 'Send'}</Text>
           </Pressable>
-          <Text style={[styles.fine, { color: pal.muted }]}>
+          <Scaled style={[styles.fine, { color: pal.muted }]}>
             We include your app version, iPhone model and settings so we can fix problems. Nothing else about you is attached.
-          </Text>
+          </Scaled>
         </ScrollView>
       )}
     </KeyboardAvoidingView>
