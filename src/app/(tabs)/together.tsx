@@ -52,7 +52,7 @@ export default function TogetherTab() {
           {stats && stats.week > 0 ? (
             <>
               <Text style={[styles.ummahBig, { color: '#FFFFFF' }]}>{stats.week.toLocaleString('en-GB')}</Text>
-              <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>{stats.week === 1 ? 'ayah' : 'ayat'} read on Munib this week{stats.today ? ` · ${stats.today.toLocaleString('en-GB')} today` : ''}</Scaled>
+              <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>{stats.week === 1 ? 'ayah' : 'ayat'} read on Munib this{stats.today ? `\u00A0week\u00A0·\u00A0${stats.today.toLocaleString('en-GB')}\u00A0today` : ' week'}</Scaled>
             </>
           ) : (
             <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>Every ayah you read adds to everyone’s total.</Scaled>
