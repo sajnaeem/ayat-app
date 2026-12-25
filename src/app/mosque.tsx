@@ -4,6 +4,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExplainIntro } from '@/components/Explain';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { useToast } from '@/components/Toast';
 import { useAccount } from '@/lib/account';
 import { ALERT_CHOICES, Alerts, clock, findMosque, isFriday, Mosque, MosqueDay, mosqueTimes, PRAYERS, scheduleMosqueAlerts, todayIso } from '@/lib/mosque';
@@ -112,7 +113,7 @@ export default function MosqueScreen() {
         {found ? (
           <>
             <Text style={[styles.h2, { color: pal.text }]}>{found.mosque.name}</Text>
-            <Text style={[styles.small, { color: pal.muted }]}>Here are today’s times we read from the mosque’s website. Do they match the timetable?</Text>
+            <Scaled style={[styles.small, { color: pal.muted }]}>Here are today’s times we read from the mosque’s website. Do they match the timetable?</Scaled>
             <Times day={found.days[0]} mosque={found.mosque} pal={pal} />
             <Pressable onPress={confirm} style={[styles.btn, { backgroundColor: pal.text }]} accessibilityRole="button">
               <Text style={[styles.btnText, { color: pal.bg }]}>Yes, set up my alerts</Text>
@@ -131,11 +132,11 @@ export default function MosqueScreen() {
         ) : current && prefs.mosque ? (
           <>
             <Text style={[styles.h2, { color: pal.text }]}>{current.mosque.name}</Text>
-            <Text style={[styles.small, { color: pal.muted }]}>
+            <Scaled style={[styles.small, { color: pal.muted }]}>
               Times from {host(current.mosque.url)}
               {current.mosque.checked_at ? `, checked ${new Date(current.mosque.checked_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : ''}.
-            </Text>
-            {current.days[0] ? <Times day={current.days.find((d) => d.day >= todayIso()) ?? current.days[0]} mosque={current.mosque} pal={pal} /> : <Text style={[styles.small, { color: pal.muted }]}>No times for the coming days yet. We’ll keep checking.</Text>}
+            </Scaled>
+            {current.days[0] ? <Times day={current.days.find((d) => d.day >= todayIso()) ?? current.days[0]} mosque={current.mosque} pal={pal} /> : <Scaled style={[styles.small, { color: pal.muted }]}>No times for the coming days yet. We’ll keep checking.</Scaled>}
 
             <Text style={[styles.h3, { color: pal.muted }]}>ALERT ME BEFORE JAMA’AH</Text>
             {PRAYERS.map((p) => (
@@ -168,11 +169,11 @@ export default function MosqueScreen() {
                 </View>
               </View>
             )}
-            <Text style={[styles.small, { color: pal.muted }]}>
+            <Scaled style={[styles.small, { color: pal.muted }]}>
               Alerts are planned on your phone for the next week and topped up whenever you open Munib. Which mosque you follow stays on your phone.
-            </Text>
+            </Scaled>
             <Pressable onPress={() => reportWrong(current.mosque)} accessibilityRole="button">
-              <Text style={[styles.small, { color: pal.muted, textDecorationLine: 'underline' }]}>Times look wrong? Tell us</Text>
+              <Scaled style={[styles.small, { color: pal.muted, textDecorationLine: 'underline' }]}>Times look wrong? Tell us</Scaled>
             </Pressable>
             <Pressable onPress={stop} style={[styles.btn, { borderColor: pal.line, borderWidth: 1 }]} accessibilityRole="button">
               <Text style={[styles.btnText, { color: pal.text }]}>Change mosque or turn off alerts</Text>
@@ -181,9 +182,9 @@ export default function MosqueScreen() {
         ) : (
           <>
             <Text style={[styles.h2, { color: pal.text }]}>Never miss jama’ah</Text>
-            <Text style={[styles.body2, { color: pal.muted }]}>
+            <Scaled style={[styles.body2, { color: pal.muted }]}>
               Paste your mosque’s website and Munib will read its prayer timetable, then remind you before each jama’ah, as early as you need to get there.
-            </Text>
+            </Scaled>
             <TextInput
               value={url}
               onChangeText={setUrl}
@@ -199,8 +200,8 @@ export default function MosqueScreen() {
             <Pressable onPress={find} disabled={busy || !url.trim()} style={[styles.btn, { backgroundColor: pal.text, opacity: busy || !url.trim() ? 0.5 : 1 }]} accessibilityRole="button">
               {busy ? <ActivityIndicator color={pal.bg} /> : <Text style={[styles.btnText, { color: pal.bg }]}>Find prayer times</Text>}
             </Pressable>
-            {busy && <Text style={[styles.small, { color: pal.muted, textAlign: 'center' }]}>Reading the mosque’s timetable. The first time can take up to a minute.</Text>}
-            {!!problem && <Text style={[styles.small, { color: '#B4432F' }]}>{problem}</Text>}
+            {busy && <Scaled style={[styles.small, { color: pal.muted, textAlign: 'center' }]}>Reading the mosque’s timetable. The first time can take up to a minute.</Scaled>}
+            {!!problem && <Scaled style={[styles.small, { color: '#B4432F' }]}>{problem}</Scaled>}
           </>
         )}
       </ScrollView>
@@ -234,7 +235,7 @@ function Times({ day, mosque, pal }: { day: MosqueDay; mosque: Mosque; pal: Pale
           <Text style={[styles.td, { color: pal.text, flex: 2 }]}>{mosque.jumuah.map(clock).join(' · ')}</Text>
         </View>
       )}
-      {!!day.sunrise && <Text style={[styles.small, { color: pal.muted, paddingHorizontal: 14, paddingBottom: 12 }]}>Sunrise {clock(day.sunrise)}</Text>}
+      {!!day.sunrise && <Scaled style={[styles.small, { color: pal.muted, paddingHorizontal: 14, paddingBottom: 12 }]}>Sunrise {clock(day.sunrise)}</Scaled>}
     </View>
   );
 }
