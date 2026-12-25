@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { Scaled } from '@/components/Scaled';
 import { Sheet } from '@/components/Sheet';
 import { useToast } from '@/components/Toast';
 import { useAccount } from '@/lib/account';
@@ -95,12 +96,12 @@ export default function Circles() {
     return (
       <View style={[styles.root, { backgroundColor: pal.bg, paddingTop: insets.top + 40, padding: 24, gap: 14 }]}>
         <Text style={[styles.h2, { color: pal.text }]}>{copy.title}</Text>
-        <Text style={[styles.body, { color: pal.muted }]}>Create a free account to start a circle with your family or friends.</Text>
+        <Scaled style={[styles.body, { color: pal.muted }]}>Create a free account to start a circle with your family or friends.</Scaled>
         <Pressable onPress={() => router.replace({ pathname: '/signin', params: { why: 'circle' } })} style={[styles.btn, { backgroundColor: pal.text }]}>
           <Text style={[styles.btnText, { color: pal.bg }]}>Create an account</Text>
         </Pressable>
         <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button">
-          <Text style={[styles.body, { color: pal.muted, textDecorationLine: 'underline' }]}>Not now</Text>
+          <Scaled style={[styles.body, { color: pal.muted, textDecorationLine: 'underline' }]}>Not now</Scaled>
         </Pressable>
       </View>
     );
