@@ -34,7 +34,8 @@ function PostVideo({ url, active, autoplay, style }: { url: string; active: bool
   }, [active, autoplay, player]);
   return (
     <Pressable onPress={() => (isPlaying ? player.pause() : player.play())} style={[styles.mediaBox, style]} accessibilityRole="button" accessibilityLabel={isPlaying ? 'Pause video' : 'Play video'}>
-      <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="contain" nativeControls={false} />
+      {/* Width and height are spelled out for the web, where a <video> keeps its own size (720×1280) unless told otherwise. */}
+      <VideoView player={player} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} contentFit="contain" nativeControls={false} />
       {!isPlaying && (
         <View style={styles.playBadge} pointerEvents="none">
           <Icon name="play" size={26} color="#fff" fill />

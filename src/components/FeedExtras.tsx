@@ -429,7 +429,8 @@ function Player({ v, active, autoplay }: { v: FeedVideo; active: boolean; autopl
   return (
     <Pressable onPress={toggle} style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={`${v.title}. ${isPlaying ? 'Pause' : 'Play'}`}>
       {status !== 'readyToPlay' && <Image source={{ uri: posterUrl(v) }} style={StyleSheet.absoluteFill} resizeMode="contain" />}
-      <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="contain" nativeControls={false} />
+      {/* Width and height are spelled out for the web, where a <video> keeps its own size (720×1280) unless told otherwise. */}
+      <VideoView player={player} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} contentFit="contain" nativeControls={false} />
       {active && !isPlaying && (
         <View style={styles.playBadge} pointerEvents="none">
           <Icon name="play" size={30} color="#fff" fill />
