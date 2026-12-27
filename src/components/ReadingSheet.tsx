@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Sheet } from './Sheet';
+import { Scaled } from './Scaled';
 import { Prefs, SPEEDS, TEXT_SIZES, usePrefs } from '@/lib/store';
 import { feedSummary } from '@/lib/feedTopics';
 import { fonts, mix, Palette } from '@/lib/theme';
@@ -22,15 +23,15 @@ export function ReadingSheet({ visible, onClose, pal, onTopics }: { visible: boo
         <Seg pal={pal} label="Recitation speed" items={SPEEDS.map((x) => ({ id: x, label: x === 1 ? 'Normal' : `${x}×` }))} value={prefs.speed ?? 1} onPick={(v) => prefs.set({ speed: v })} />
         <View style={{ gap: 6 }}>
           <Seg pal={pal} label="Auto scroll (Quran tab)" items={AUTO_PACES} value={prefs.autoScroll ?? 'off'} onPick={(v) => prefs.set({ autoScroll: v })} />
-          <Text style={[styles.note, { color: pal.muted }]}>
+          <Scaled style={[styles.note, { color: pal.muted }]}>
             While the recitation plays, the next card comes when the reciter finishes. With the sound paused, cards move on at your reading pace. Tap the Auto button on the Quran tab to pause it.
-          </Text>
+          </Scaled>
         </View>
         {!!onTopics && (
           <Pressable onPress={onTopics} accessibilityRole="button" style={[styles.topics, { backgroundColor: mix(pal.bg, pal.text, 0.06) }]}>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={[styles.label, { color: pal.text }]}>Your For you page</Text>
-              <Text style={[styles.note, { color: pal.muted }]}>{feedSummary(prefs.feedHide)} · choose what shows between the ayat</Text>
+              <Scaled style={[styles.note, { color: pal.muted }]}>{feedSummary(prefs.feedHide)} · choose what shows between the ayat</Scaled>
             </View>
             <Text style={[styles.label, { color: pal.muted }]}>›</Text>
           </Pressable>
