@@ -170,20 +170,20 @@ export default function Ramadan() {
           <>
             <Section pal={pal} title="Today" />
             <View style={[styles.card, { backgroundColor: pal.surface }]}>
-              <Text style={[styles.cardTitle, { color: pal.text }]}>Today’s fast</Text>
-              <Text style={[styles.body, { color: pal.muted }]}>Just for you: nobody else sees this, and it never leaves your phone.</Text>
+              <Scaled style={[styles.cardTitle, { color: pal.text }]}>Today’s fast</Scaled>
+              <Scaled style={[styles.body, { color: pal.muted }]}>Just for you: nobody else sees this, and it never leaves your phone.</Scaled>
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 4 }}>
                 <Choice pal={pal} on={log[r.day] === 'f'} label="I’m fasting" onPress={() => mark(r.day, 'f')} />
                 <Choice pal={pal} on={log[r.day] === 'm'} label="Not today" onPress={() => mark(r.day, 'm')} />
               </View>
-              {log[r.day] === 'm' && <Text style={[styles.body, { color: pal.muted }]}>That’s all right. Illness, travel and other reasons are part of the mercy of this month; days like this are made up later. Your imam can tell you what applies to you.</Text>}
+              {log[r.day] === 'm' && <Scaled style={[styles.body, { color: pal.muted }]}>That’s all right. Illness, travel and other reasons are part of the mercy of this month; days like this are made up later. Your imam can tell you what applies to you.</Scaled>}
             </View>
 
             {r.night > 0 && (
               <View style={[styles.card, { backgroundColor: pal.surface }]}>
                 <Text style={[styles.eyebrow, { color: pal.accent }]}>TONIGHT · NIGHT {r.night}</Text>
-                <Text style={[styles.cardTitle, { color: pal.text }]}>Taraweeh: around juz {r.night}</Text>
-                <Text style={[styles.body, { color: pal.muted }]}>Many mosques recite about one juz a night. Reading it beforehand helps you follow what you’ll hear.</Text>
+                <Scaled style={[styles.cardTitle, { color: pal.text }]}>Taraweeh: around juz {r.night}</Scaled>
+                <Scaled style={[styles.body, { color: pal.muted }]}>Many mosques recite about one juz a night. Reading it beforehand helps you follow what you’ll hear.</Scaled>
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 4, alignItems: 'center' }}>
                   <Pressable onPress={() => readJuz(r.night)} style={[styles.btn, { backgroundColor: pal.text }]} accessibilityRole="button">
                     <Text style={[styles.btnText, { color: pal.bg }]}>Read juz {r.night}</Text>
@@ -201,13 +201,13 @@ export default function Ramadan() {
                   <GoldStar size={13} color={GOLD} />
                   <Text style={[styles.eyebrow, { color: GOLD }]}>{isOddNight(r.night) ? 'AN ODD NIGHT' : 'THE LAST TEN NIGHTS'}</Text>
                 </View>
-                <Text style={[styles.cardTitle, { color: '#FFFFFF' }]}>Laylat al-Qadr is better than a thousand months.</Text>
-                <Text style={[styles.body, { color: 'rgba(255,255,255,0.78)' }]}>
+                <Scaled style={[styles.cardTitle, { color: '#FFFFFF' }]}>Laylat al-Qadr is better than a thousand months.</Scaled>
+                <Scaled style={[styles.body, { color: 'rgba(255,255,255,0.78)' }]}>
                   The Prophet ﷺ said: “Seek it in the odd nights of the last ten nights of Ramadan.” {isOddNight(r.night) ? `Tonight is the ${r.night}${r.night === 21 || r.night === 23 ? (r.night === 21 ? 'st' : 'rd') : 'th'} night.` : 'Give each of these nights something, even a little.'}
-                </Text>
+                </Scaled>
                 <Text style={styles.qadrAr}>{QADR_DUA.ar}</Text>
-                <Text style={[styles.body, { color: GOLD }]}>{QADR_DUA.tl}</Text>
-                <Text style={[styles.body, { color: '#FFFFFF' }]}>{QADR_DUA.en}</Text>
+                <Scaled style={[styles.body, { color: GOLD }]}>{QADR_DUA.tl}</Scaled>
+                <Scaled style={[styles.body, { color: '#FFFFFF' }]}>{QADR_DUA.en}</Scaled>
                 <Scaled style={[styles.small, { color: 'rgba(255,255,255,0.6)' }]}>Quran 97:3 · Sahih al-Bukhari 2017 · {QADR_SRC}</Scaled>
                 <Pressable onPress={() => explain('qadr')} hitSlop={8} accessibilityRole="button">
                   <Text style={[styles.linkText, { color: GOLD }]}>What is Laylat al-Qadr?</Text>
@@ -224,8 +224,8 @@ export default function Ramadan() {
 
         {r.phase === 'eid' && (
           <View style={[styles.card, { backgroundColor: pal.surface }]}>
-            <Text style={[styles.cardTitle, { color: pal.text }]}>A day to celebrate</Text>
-            <Text style={[styles.body, { color: pal.muted }]}>The Prophet ﷺ would not go out on the morning of Eid al-Fitr until he had eaten some dates (Sahih al-Bukhari 953). The day of Eid is not a day to fast. Afterwards, many people fast six days of Shawwal (Sahih Muslim 1164).</Text>
+            <Scaled style={[styles.cardTitle, { color: pal.text }]}>A day to celebrate</Scaled>
+            <Scaled style={[styles.body, { color: pal.muted }]}>The Prophet ﷺ would not go out on the morning of Eid al-Fitr until he had eaten some dates (Sahih al-Bukhari 953). The day of Eid is not a day to fast. Afterwards, many people fast six days of Shawwal (Sahih Muslim 1164).</Scaled>
             <Pressable onPress={() => explain('eid')} hitSlop={8} accessibilityRole="button">
               <Text style={[styles.linkText, { color: pal.accent }]}>What is Eid al-Fitr?</Text>
             </Pressable>
@@ -254,21 +254,21 @@ export default function Ramadan() {
         <View style={[styles.card, { backgroundColor: pal.surface }]}>
           {plan ? (
             <>
-              <Text style={[styles.cardTitle, { color: pal.text }]}>{r.phase === 'during' ? 'Tonight’s plan' : 'A Ramadan night, from your prayer times'}</Text>
+              <Scaled style={[styles.cardTitle, { color: pal.text }]}>{r.phase === 'during' ? 'Tonight’s plan' : 'A Ramadan night, from your prayer times'}</Scaled>
               <View style={{ gap: 2 }}>
                 <PlanRow pal={pal} at={hm(plan.bed)} what="In bed" note="after Isha and taraweeh" />
                 <PlanRow pal={pal} at={hm(plan.wake)} what="Up for suhoor" note="time to eat without rushing" />
                 <PlanRow pal={pal} at={hm(plan.back)} what="Back to sleep" note="after Fajr, if your day allows" />
                 <PlanRow pal={pal} at={hm(plan.nap)} what="Or a 20-minute nap" note="after Dhuhr" last />
               </View>
-              <Text style={[styles.body, { color: pal.muted }]}>
+              <Scaled style={[styles.body, { color: pal.muted }]}>
                 That’s about {plan.night.toFixed(1).replace('.0', '')} hours before suhoor{plan.need > 0.4 ? `, so look for another ${plan.need.toFixed(1).replace('.0', '')} or so after Fajr or in a nap to reach seven` : ''}.{r.phase !== 'during' ? ' Based on tonight’s times where you are; Ramadan’s will differ.' : ''}
-              </Text>
+              </Scaled>
             </>
           ) : (
             <>
-              <Text style={[styles.cardTitle, { color: pal.text }]}>A plan from your prayer times</Text>
-              <Text style={[styles.body, { color: pal.muted }]}>Set up prayer times and Munib works out when to sleep, wake for suhoor and nap, around your own Fajr and Isha.</Text>
+              <Scaled style={[styles.cardTitle, { color: pal.text }]}>A plan from your prayer times</Scaled>
+              <Scaled style={[styles.body, { color: pal.muted }]}>Set up prayer times and Munib works out when to sleep, wake for suhoor and nap, around your own Fajr and Isha.</Scaled>
               <Pressable onPress={() => router.push('/prayertimes')} style={[styles.btn, { backgroundColor: pal.text, alignSelf: 'flex-start' }]} accessibilityRole="button">
                 <Text style={[styles.btnText, { color: pal.bg }]}>Set up prayer times</Text>
               </Pressable>
@@ -278,8 +278,8 @@ export default function Ramadan() {
         <View style={[styles.card, { backgroundColor: pal.surface, gap: 14 }]}>
           {(moreSleep ? SLEEP_TIPS : SLEEP_TIPS.slice(0, 3)).map((t) => (
             <View key={t.title} style={{ gap: 3 }}>
-              <Text style={[styles.tipTitle, { color: pal.text }]}>{t.title}</Text>
-              <Text style={[styles.body, { color: pal.muted }]}>{t.body}</Text>
+              <Scaled style={[styles.tipTitle, { color: pal.text }]}>{t.title}</Scaled>
+              <Scaled style={[styles.body, { color: pal.muted }]}>{t.body}</Scaled>
             </View>
           ))}
           {!moreSleep && (
@@ -295,9 +295,9 @@ export default function Ramadan() {
           <Choice pal={pal} on={meal === 'suhoor'} label="Suhoor" onPress={() => setMeal('suhoor')} />
           <Choice pal={pal} on={meal === 'iftar'} label="Iftar" onPress={() => setMeal('iftar')} />
         </View>
-        <Text style={[styles.body, { color: pal.muted }]}>
+        <Scaled style={[styles.body, { color: pal.muted }]}>
           {meal === 'suhoor' ? 'Aim for slow energy, protein and water, and go easy on salt. The Prophet ﷺ said: “Eat suhoor, for in suhoor there is blessing” (Sahih al-Bukhari 1923).' : 'Open gently, pray, then eat a balanced plate. You’ll feel lighter for taraweeh and sleep better afterwards.'}
-        </Text>
+        </Scaled>
         {meals.map((m) => (
           <MealCard key={m.name} pal={pal} m={m} />
         ))}
@@ -307,7 +307,7 @@ export default function Ramadan() {
               <View style={{ marginTop: 7 }}>
                 <GoldStar size={9} color={pal.gold} />
               </View>
-              <Text style={[styles.body, { color: pal.text, flex: 1 }]}>{t}</Text>
+              <Scaled style={[styles.body, { color: pal.text, flex: 1 }]}>{t}</Scaled>
             </View>
           ))}
         </View>
@@ -320,10 +320,10 @@ export default function Ramadan() {
           <>
             <Section pal={pal} title="Your fasts" />
             <View style={[styles.card, { backgroundColor: pal.surface }]}>
-              <Text style={[styles.body, { color: pal.muted }]}>
+              <Scaled style={[styles.body, { color: pal.muted }]}>
                 {kept ? `${kept} ${kept === 1 ? 'fast' : 'fasts'} kept` : 'Tap a day to mark it'}
                 {owed ? ` · ${owed} to make up` : ''}. Tap again to change it.
-              </Text>
+              </Scaled>
               <View style={styles.grid}>
                 {Array.from({ length: r.length }, (_, i) => i + 1).map((d) => {
                   const v = log[d];
@@ -386,7 +386,7 @@ function PlanRow({ pal, at, what, note, last }: { pal: Palette; at: string; what
     <View style={[styles.planRow, !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: pal.line }]}>
       <Text style={[styles.planAt, { color: pal.accent }]}>{at}</Text>
       <View style={{ flex: 1 }}>
-        <Text style={[styles.tipTitle, { color: pal.text }]}>{what}</Text>
+        <Scaled style={[styles.tipTitle, { color: pal.text }]}>{what}</Scaled>
         <Scaled style={[styles.small, { color: pal.muted }]}>{note}</Scaled>
       </View>
     </View>
@@ -396,9 +396,9 @@ function PlanRow({ pal, at, what, note, last }: { pal: Palette; at: string; what
 function MealCard({ pal, m }: { pal: Palette; m: Meal }) {
   return (
     <View style={[styles.card, { backgroundColor: pal.surface, gap: 5 }]}>
-      <Text style={[styles.tipTitle, { color: pal.text }]}>{m.name}</Text>
-      <Text style={[styles.body, { color: pal.text }]}>{m.what}</Text>
-      <Text style={[styles.body, { color: pal.muted }]}>{m.why}</Text>
+      <Scaled style={[styles.tipTitle, { color: pal.text }]}>{m.name}</Scaled>
+      <Scaled style={[styles.body, { color: pal.text }]}>{m.what}</Scaled>
+      <Scaled style={[styles.body, { color: pal.muted }]}>{m.why}</Scaled>
     </View>
   );
 }
@@ -408,8 +408,8 @@ function DuaCard({ pal, label, d, src, showTl }: { pal: Palette; label: string; 
     <View style={[styles.card, { backgroundColor: pal.surface, gap: 8 }]}>
       <Text style={[styles.eyebrow, { color: pal.accent }]}>{label}</Text>
       <Text style={[styles.ar, { color: pal.text }]}>{d.ar}</Text>
-      {showTl && !!d.tl && <Text style={[styles.body, { color: pal.accent }]}>{d.tl}</Text>}
-      <Text style={[styles.body, { color: pal.text }]}>{d.en}</Text>
+      {showTl && !!d.tl && <Scaled style={[styles.body, { color: pal.accent }]}>{d.tl}</Scaled>}
+      <Scaled style={[styles.body, { color: pal.text }]}>{d.en}</Scaled>
       <Scaled style={[styles.small, { color: pal.muted }]}>{src}</Scaled>
     </View>
   );
