@@ -322,7 +322,7 @@ export const VerseCard = memo(function VerseCard(props: Props) {
                 {moodHit.when}
                 {moodHit.help ? (
                   <Text onPress={props.onSupport} style={{ color: muted, textDecorationLine: 'underline' }} accessibilityRole="link">
-                    {'  ·  Someone to talk to'}
+                    {'  ·  Someone\u00A0to\u00A0talk\u00A0to'}
                   </Text>
                 ) : null}
               </Scaled>
