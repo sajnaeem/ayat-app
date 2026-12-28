@@ -1,8 +1,9 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { useAccount } from '@/lib/account';
 import { useToast } from '@/components/Toast';
 import { pendingPicks, pickCounts, placeName, reviewPick, suggestMore, type Pick, type PickCounts } from '@/lib/picks';
 import { MOODS, SURAHS, type MoodId } from '@/lib/quran';
@@ -14,7 +15,13 @@ import { fonts, mix, usePalette, type Palette } from '@/lib/theme';
  * suggestion waits here until a reviewer adds it (optionally changing its moods and note) or leaves it out.
  * The Quran text shown is from quran-json (never written by the AI); the note and moods are suggestions to check.
  */
-export default function Curate() {
+/** A team screen: someone who isn't signed in and opens it by its address goes Home. */
+export default function CurateGate() {
+  const acct = useAccount();
+  return acct.status === 'signedOut' ? <Redirect href="/" /> : <Curate />;
+}
+
+function Curate() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const router = useRouter();

@@ -1,8 +1,9 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { useAccount } from '@/lib/account';
 import { PostMedia } from '@/components/PostCard';
 import { useToast } from '@/components/Toast';
 import { aiCheck, Post, reviewPost, reviewQueue } from '@/lib/posts';
@@ -13,7 +14,13 @@ import { fonts, usePalette } from '@/lib/theme';
 const REASONS = ['Needs a source for the Quran or hadith', 'Gives a religious ruling', 'Not Islamic content', 'Breaks the community guidelines', 'Not their own content'];
 
 /** For reviewers only (the database refuses anyone else): approve or turn down waiting posts, oldest first. */
-export default function Review() {
+/** A team screen: someone who isn't signed in and opens it by its address goes Home. */
+export default function ReviewGate() {
+  const acct = useAccount();
+  return acct.status === 'signedOut' ? <Redirect href="/" /> : <Review />;
+}
+
+function Review() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const router = useRouter();

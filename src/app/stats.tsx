@@ -1,8 +1,9 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
+import { useAccount } from '@/lib/account';
 import { supabase } from '@/lib/supabase';
 import { fonts, mix, Palette, usePalette } from '@/lib/theme';
 
@@ -15,7 +16,13 @@ type Summary = {
   journey: { question: string; answer: string; users: number }[] | null;
 };
 
-export default function Stats() {
+/** A team screen: someone who isn't signed in and opens it by its address goes Home. */
+export default function StatsGate() {
+  const acct = useAccount();
+  return acct.status === 'signedOut' ? <Redirect href="/" /> : <Stats />;
+}
+
+function Stats() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const router = useRouter();
