@@ -65,7 +65,7 @@ export default function LearnList() {
                   {up && <Text style={[styles.tag, { color: pal.accent }]}>{part ? 'KEEP GOING' : 'NEXT UP'}</Text>}
                 </View>
                 <Scaled style={[styles.small, { color: pal.muted }]}>
-                  {l.meaning} · {l.ayat.length} ayat · {l.words} words{part && !done ? ` · ${part} of ${l.ayat.length} learned` : ''}
+                  {l.meaning} · {l.ayat.length}{'\u00a0'}ayat · {l.words}{'\u00a0'}words{part && !done ? ` · ${part} of ${l.ayat.length} learned` : ''}
                 </Scaled>
                 <Scaled style={[styles.small, { color: pal.text }]}>
                   {l.note}
