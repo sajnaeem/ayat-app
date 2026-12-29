@@ -55,7 +55,7 @@ export default function LearnToPray() {
               </View>
               <View style={{ flex: 1, gap: 2 }}>
                 <Scaled style={[styles.rowTitle, { color: pal.text }]}>{p.name}</Scaled>
-                <Scaled style={[styles.small, { color: pal.muted }]}>{p.aloud} · {p.rakahs} rakʿahs</Scaled>
+                <Scaled style={[styles.small, { color: pal.muted }]}>{p.aloud} · {p.rakahs}{'\u00a0'}rakʿahs</Scaled>
               </View>
               <Text style={[styles.ar, { color: pal.text }]}>{p.ar}</Text>
               <Icon name="chevron" size={16} color={pal.muted} />
