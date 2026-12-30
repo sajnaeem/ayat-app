@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { ART, poseArt } from '@/lib/art';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from './Icon';
@@ -126,6 +126,7 @@ export function JourneyFlow({ onDone, startAt = 0, onBack }: { onDone: () => voi
   const pal = heavenly(usePalette());
   const prefs = usePrefs();
   const insets = useSafeAreaInsets();
+  const short = useWindowDimensions().height < 620; // on the shortest screens the star is drawn smaller so the last line clears the button
   const old = prefs.journey;
   const [step, setStep] = useState<StepId>(SEQ[startAt] ?? 'intro');
   const go = (d: 1 | -1) => setStep((s) => SEQ[Math.max(0, Math.min(SEQ.length - 1, SEQ.indexOf(s as (typeof SEQ)[number]) + d))]);
@@ -270,7 +271,7 @@ export function JourneyFlow({ onDone, startAt = 0, onBack }: { onDone: () => voi
     body = (
       <View style={[styles.intro, { paddingBottom: insets.bottom + 20 }]}>
         <View style={{ flex: 1, justifyContent: 'center', gap: 14 }}>
-          <Image source={ART.star8} style={{ width: 150, height: 150, marginLeft: -8, marginBottom: 6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+          <Image source={ART.star8} style={{ width: short ? 84 : 150, height: short ? 84 : 150, marginLeft: -8, marginBottom: short ? 0 : 6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
           <Text style={[styles.hero, { color: pal.text }]}>Welcome to Munib</Text>
           <Text style={[styles.lead, { color: pal.muted }]}>Munib means “one who turns back to Allah”. Wherever you’re starting from, you’re welcome here.</Text>
           <Text style={[styles.lead, { color: pal.muted }]}>A few quick questions so Munib fits where you are. It takes about a minute.</Text>
