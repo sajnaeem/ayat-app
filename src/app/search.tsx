@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: 10 },
   box: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 12 },
-  input: { flex: 1, fontFamily: fonts.ui, fontSize: 16, paddingVertical: 11 },
+  input: { flex: 1, minWidth: 0, fontFamily: fonts.ui, fontSize: 16, paddingVertical: 11 }, // minWidth: on the web a text box won't shrink below its own width, and pushed Cancel off a narrow screen
   cancel: { fontFamily: fonts.uiSemi, fontSize: 15 },
   tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 16, paddingBottom: 10 },
   tab: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
