@@ -141,7 +141,8 @@ export function Stat({ pal, n, label }: { pal: Palette; n: number; label: string
 
 
 const styles = StyleSheet.create({
-  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  // No gap between the two columns: the tiles sit at the edges (space-between), so two always fit side by side, even at 320 wide
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
   tile: { width: '48.4%', minHeight: 158, borderRadius: 22, padding: 14, overflow: 'hidden' },
   paintTile: { width: '48.4%', borderRadius: 22, borderWidth: 1, overflow: 'hidden' },
   paintImg: { width: '100%', height: 118 },
