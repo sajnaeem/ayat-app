@@ -60,7 +60,7 @@ export default function LearnList() {
                 {done ? <Icon name="check" size={16} color={pal.onAccent} strokeWidth={2.4} /> : <Text style={[styles.badgeText, { color: up ? pal.accent : pal.muted }]}>{index + 1}</Text>}
               </View>
               <View style={{ flex: 1, gap: 3 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 }}>
                   <Scaled style={[styles.name, { color: pal.text }]}>{l.name}</Scaled>
                   {up && <Text style={[styles.tag, { color: pal.accent }]}>{part ? 'KEEP GOING' : 'NEXT UP'}</Text>}
                 </View>
