@@ -2,7 +2,7 @@ import { PARKED } from '@/lib/launch';
 import { MeButton } from '@/components/MeButton';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Scaled } from '@/components/Scaled';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useExplain } from '@/components/Explain';
@@ -20,6 +20,8 @@ export default function TogetherTab() {
   const pal = usePalette();
   const insets = useSafeAreaInsets();
   const barSpace = useTabBarSpace();
+  // On the narrowest phones "week · 1 today" may break after the dot, so "today" is never split in two.
+  const narrow = useWindowDimensions().width < 360;
   const router = useRouter();
   const acct = useAccount();
   const signedIn = acct.status === 'signedIn';
@@ -52,7 +54,7 @@ export default function TogetherTab() {
           {stats && stats.week > 0 ? (
             <>
               <Text style={[styles.ummahBig, { color: '#FFFFFF' }]}>{stats.week.toLocaleString('en-GB')}</Text>
-              <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>{stats.week === 1 ? 'ayah' : 'ayat'} read on Munib this{stats.today ? `\u00A0week\u00A0·\u00A0${stats.today.toLocaleString('en-GB')}\u00A0today` : ' week'}</Scaled>
+              <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>{stats.week === 1 ? 'ayah' : 'ayat'} read on Munib this{stats.today ? `\u00A0week\u00A0·${narrow ? ' ' : '\u00A0'}${stats.today.toLocaleString('en-GB')}\u00A0today` : ' week'}</Scaled>
             </>
           ) : (
             <Scaled style={[styles.ummahSub, { color: '#FFFFFF' }]}>Every ayah you read adds to everyone’s total.</Scaled>
