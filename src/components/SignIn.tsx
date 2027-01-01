@@ -225,9 +225,11 @@ export function SignIn({ onClose, reason, heaven }: { onClose?: () => void; reas
         <Text style={[styles.fine, { color: pal.muted, textAlign: 'center', marginTop: 'auto' }]}>
           Munib is free. Your account keeps your progress, saved ayat and reflections safe across phones.
         </Text>
-        <Text style={[styles.fine, { color: pal.muted, textAlign: 'center', opacity: 0.6, fontSize: 11 }]}>
-          {`v${Updates.runtimeVersion ?? '?'} · ${Updates.createdAt ? Updates.createdAt.toISOString().slice(0, 16).replace('T', ' ') : 'built-in'}`}
-        </Text>
+        {Platform.OS !== 'web' && (
+          <Text style={[styles.fine, { color: pal.muted, textAlign: 'center', opacity: 0.6, fontSize: 11 }]}>
+            {`v${Updates.runtimeVersion ?? '?'} · ${Updates.createdAt ? Updates.createdAt.toISOString().slice(0, 16).replace('T', ' ') : 'built-in'}`}
+          </Text>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
