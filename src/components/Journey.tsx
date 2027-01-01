@@ -339,7 +339,7 @@ export function JourneyFlow({ onDone, startAt = 0, onBack }: { onDone: () => voi
     body = (
       <View style={[styles.intro, { paddingBottom: 8 }]}>
         <ScrollView contentContainerStyle={{ paddingTop: 8, gap: 14, alignItems: 'center' }}>
-          <ArchLantern size={170} />
+          <ArchLantern size={short ? 104 : 170} />
           <Text style={[styles.h1, { color: pal.text, textAlign: 'center' }]}>{nm ? `${nm}, ${r.title.charAt(0).toLowerCase()}${r.title.slice(1)}` : r.title}</Text>
           <Text style={[styles.quote, { color: pal.text }]}>{r.quote}</Text>
           <Text style={[styles.quoteSrc, { color: pal.muted }]}>{r.src}</Text>
