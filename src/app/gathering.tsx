@@ -107,9 +107,9 @@ export default function Gathering() {
         <View style={[styles.centre, { paddingHorizontal: 28 }]}>
           <Text style={styles.ameenBig}>آمين</Text>
           <Text style={styles.doneTitle}>Ameen</Text>
-          <Text style={[styles.body, { textAlign: 'center' }]}>
+          <Scaled style={[styles.body, { textAlign: 'center' }]}>
             May Allah accept your duas for {who.name}, and gather you together again in Paradise.
-          </Text>
+          </Scaled>
           <Pressable onPress={() => router.push('/together')} style={[styles.ghost, { marginTop: 10 }]} accessibilityRole="button">
             <Text style={styles.ghostText}>Read the Quran together for {who.name}</Text>
           </Pressable>
@@ -143,11 +143,11 @@ export default function Gathering() {
 
       {mode === 'list' && (
         <ScrollView contentContainerStyle={[styles.body2, { paddingBottom: insets.bottom + 30 }]}>
-          <Text style={styles.lead}>
+          <Scaled style={styles.lead}>
             {PARKED.voice
               ? 'Put the phone in the middle of the room. Munib recites, then shows each dua with their name for one of you to read aloud, and everyone says Ameen.'
               : 'Put the phone in the middle of the room. Munib recites, reads each dua with their name, and waits while everyone says Ameen.'}
-          </Text>
+          </Scaled>
           {g.people.map((p) => (
             <View key={p.id} style={styles.person}>
               <View style={{ flex: 1 }}>
@@ -171,12 +171,12 @@ export default function Gathering() {
           <View style={styles.card}>
             <View style={styles.switchRow}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.rowTitle}>Begin with al-Fatihah</Text>
+                <Scaled style={styles.rowTitle}>Begin with al-Fatihah</Scaled>
                 <Scaled style={styles.small}>Recited by Mahmoud Khalil al-Husary</Scaled>
               </View>
               <Switch value={g.fatihah} onValueChange={(v) => save({ fatihah: v })} trackColor={{ true: N.gold, false: 'rgba(255,255,255,0.24)' }} ios_backgroundColor="rgba(255,255,255,0.24)" />
             </View>
-            <Text style={[styles.rowTitle, { marginTop: 6 }]}>Then a surah</Text>
+            <Scaled style={[styles.rowTitle, { marginTop: 6 }]}>Then a surah</Scaled>
             <View style={styles.chips}>
               {GATHER_SURAHS.map((s) => {
                 const on = g.surah === s.s;
@@ -190,7 +190,7 @@ export default function Gathering() {
             <Scaled style={styles.small}>{GATHER_SURAHS.find((s) => s.s === g.surah)?.note}</Scaled>
             {!PARKED.voice && <View style={[styles.switchRow, { marginTop: 8 }]}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.rowTitle}>Read the English aloud, with their name</Text>
+                <Scaled style={styles.rowTitle}>Read the English aloud, with their name</Scaled>
                 <Scaled style={styles.small}>
                   An AI voice (ElevenLabs) reads the English; to make it, their name is sent to ElevenLabs and nothing is kept by Munib. The Arabic is always a human reciter.{acct.status !== 'signedIn' ? ' Needs you to be signed in.' : ''}
                 </Scaled>
@@ -225,9 +225,9 @@ function Editor({ person, onSave, onCancel, onDelete }: { person: GatherPerson |
   return (
     <ScrollView contentContainerStyle={[styles.body2, { paddingBottom: insets.bottom + 30 }]} keyboardShouldPersistTaps="handled">
       {!person && (
-        <Text style={styles.lead}>
+        <Scaled style={styles.lead}>
           Make dua together for someone who has passed away. Munib leads, the way an imam would at home, and pauses for everyone to say Ameen.
-        </Text>
+        </Scaled>
       )}
       <Text style={styles.section}>WHO ARE WE MAKING DUA FOR?</Text>
       <TextInput value={name} onChangeText={setName} placeholder="Their name, e.g. Naeem or Dad" placeholderTextColor={N.muted} style={styles.input} maxLength={40} autoCapitalize="words" returnKeyType="done" />
@@ -246,7 +246,7 @@ function Editor({ person, onSave, onCancel, onDelete }: { person: GatherPerson |
       <Scaled style={styles.small}>The Arabic of the duas changes for a man or a woman.</Scaled>
       <View style={[styles.card, styles.switchRow]}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.rowTitle}>My mother or father</Text>
+          <Scaled style={styles.rowTitle}>My mother or father</Scaled>
           <Scaled style={styles.small}>Adds the Quran’s duas for parents (17:24 and 14:41)</Scaled>
         </View>
         <Switch value={parent} onValueChange={setParent} trackColor={{ true: N.gold, false: 'rgba(255,255,255,0.24)' }} ios_backgroundColor="rgba(255,255,255,0.24)" />
