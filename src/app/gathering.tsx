@@ -424,7 +424,7 @@ function Player({ who, beats, voices, onEnd, onClose }: { who: GatherPerson; bea
         {beat.kind === 'intro' && (
           <View style={styles.centreBlock}>
             <Text style={styles.bismillah}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</Text>
-            <Text style={styles.bigEn}>{beat.say}</Text>
+            <Scaled style={styles.bigEn}>{beat.say}</Scaled>
           </View>
         )}
         {beat.kind === 'surah' && (
@@ -434,8 +434,8 @@ function Player({ who, beats, voices, onEnd, onClose }: { who: GatherPerson; bea
             {surahAyah ? (
               <>
                 <Text style={styles.ayahAr}>{surahAyah.ar}</Text>
-                {showTl && !!surahAyah.tl && <Text style={styles.tl}>{surahAyah.tl}</Text>}
-                <Text style={styles.ayahEn}>{surahAyah.tr}</Text>
+                {showTl && !!surahAyah.tl && <Scaled style={styles.tl}>{surahAyah.tl}</Scaled>}
+                <Scaled style={styles.ayahEn}>{surahAyah.tr}</Scaled>
                 <Scaled style={styles.small}>Ayah {ayah} of {SURAHS[beat.s - 1][3]}</Scaled>
               </>
             ) : (
@@ -447,14 +447,14 @@ function Player({ who, beats, voices, onEnd, onClose }: { who: GatherPerson; bea
           <View style={{ gap: 14 }}>
             <Text style={[styles.eyebrow, { textAlign: 'center' }]}>{beat.dua.title.toUpperCase()}</Text>
             <Text style={[styles.duaAr, beat.ar.length > 300 && { fontSize: 23, lineHeight: 46 }]}>{beat.ar}</Text>
-            {showTl && <Text style={styles.tl}>{beat.tl}</Text>}
-            <Text style={[styles.duaEn, beat.en.length > 380 && { fontSize: 17, lineHeight: 26 }]}>{beat.en}</Text>
+            {showTl && <Scaled style={styles.tl}>{beat.tl}</Scaled>}
+            <Scaled style={[styles.duaEn, beat.en.length > 380 && { fontSize: 17, lineHeight: 26 }]}>{beat.en}</Scaled>
             <Scaled style={[styles.small, { textAlign: 'center' }]}>{beat.dua.src}</Scaled>
           </View>
         )}
         {beat.kind === 'close' && (
           <View style={styles.centreBlock}>
-            <Text style={styles.bigEn}>{beat.say}</Text>
+            <Scaled style={styles.bigEn}>{beat.say}</Scaled>
           </View>
         )}
       </ScrollView>
